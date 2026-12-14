@@ -28,7 +28,7 @@
 
 ## 1.2.1
 
-- Optional direct SCORM entry through Moodle's native start form, also respecting an enabled local_efscorm direct-entry setting for learners.
+- Allow learners to open a SCORM package directly through Moodle’s native start form.
 - Stable media sizing for supported SCORM player stages without continuous resizing or fractional-zoom scrollbars.
 - Recognise native SCORM 2004 save acknowledgements with sequencing notices and prevent a learning object from reopening during modal close.
 - Retry failed saves or leave after confirming a warning about potentially unsaved progress; keep visible exit bars reachable.
@@ -37,7 +37,7 @@
 
 - SCORM – package only template, with independent theme options for Moodle's SCORM header, contents and navigation.
 - Correct player width, compact preview/review labels and internal scrolling for fixed-height themes.
-- Keep the optional local_efscorm full-window layout from overriding a validated Modalview frame.
+- Keep the dialog dimensions when the SCORM player requests the full window.
 
 ## 1.1.0
 

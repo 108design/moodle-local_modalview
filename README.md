@@ -52,14 +52,16 @@ In the course, open **Modalview → Themes**. Preview a template or duplicate it
 
 Administrators can share site themes. Editors with **Manage course modal themes** can make independent course copies. Editing a shared theme changes every activity that uses it. You can override colours and opening size for a single activity.
 
-## Recreate the SCORM example
+## Start a SCORM lesson in Focusmode
 
 1. Set the SCORM activity to display in the current window. Packages configured for a new window follow Moodle’s regular launch process.
 2. Duplicate **SCORM – package only**. In the screenshots the course copy is called *Focus mode*. Under **SCORM in a modal**, keep **Open the package directly** and set **Moodle SCORM header**, **Moodle SCORM contents** and **Moodle SCORM navigation** to **Hide**.
 3. Choose **Slim action bar** so the dialog controls sit above the player. In **Colours**, choose **Custom colours**. Match the content and title bar backgrounds to the player. This example uses `#201F24` for both.
-4. Save the theme and select it in the activity. The comparison starts with **Not maximised** and uses **Expand**. The last screenshot shows how to start maximised instead.
+4. Save the theme. In the activity, open **Modalview opening behaviour**. Set **Open** to **In a modal**, select your copy under **Modal theme** and set **Opening size** to **Maximised**. Save the activity.
 
-If learners need Moodle’s contents tree to move between learning objects, choose **Use activity settings** for **Moodle SCORM contents**. You can set the header and the previous and next controls independently. The optional `local_efscorm` plugin can supply its own exit bar and direct entry. The dark bar with the white **Exit activity** button belongs to that plugin.
+Learners now go straight from the course to the maximised package. **Close activity** takes them back to the course. To offer the smaller dialog first, choose **Not maximised**. Learners can then switch to Focusmode with **Expand**, as shown in the first two screenshots.
+
+If learners need Moodle’s contents tree to move between learning objects, choose **Use activity settings** for **Moodle SCORM contents**. You can set the header and the previous and next controls independently.
 
 ### Progress and attempts
 
