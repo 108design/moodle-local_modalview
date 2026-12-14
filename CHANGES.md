@@ -1,0 +1,57 @@
+# Changes
+
+## 1.4.0
+
+- This release adds the Moodle Marketplace distribution permission, clarifies how usage rights can end and updates the file headers. The guide now covers SCORM progress, quiz results and a limitation when switching learning objects in Moodle 5.3.
+
+## 1.3.1
+
+- Keep the complete SCORM stage visible when reducing an initially maximised modal. The empty-edge crop can shrink with the player while its measured aspect ratio stays stable.
+
+## 1.3.0
+
+- Optional maximised opening in themes, with an individual activity override. The default remains not maximised.
+- Activity background and title-bar colours can use the theme or the shared OKLCH-first picker, with automatic contrast.
+- Retain these activity preferences when backing up and restoring courses or modules.
+
+## 1.2.3
+
+- Prevent repeated SCORM modal resizing caused by fractional viewport widths.
+
+## 1.2.2
+
+- Use the supplied Modalview product logo throughout the plugin.
+
+- Fit supported SCORM stages without their empty outer gutter; use the modal background beneath the stage.
+- Remove empty media spacing and recognise native H5P content surfaces as well as video players.
+- Optional slim action bar above the content, preserving access to package controls in the top-right corner.
+
+## 1.2.1
+
+- Optional direct SCORM entry through Moodle's native start form, also respecting an enabled local_efscorm direct-entry setting for learners.
+- Stable media sizing for supported SCORM player stages without continuous resizing or fractional-zoom scrollbars.
+- Recognise native SCORM 2004 save acknowledgements with sequencing notices and prevent a learning object from reopening during modal close.
+- Retry failed saves or leave after confirming a warning about potentially unsaved progress; keep visible exit bars reachable.
+
+## 1.2.0
+
+- SCORM – package only template, with independent theme options for Moodle's SCORM header, contents and navigation.
+- Correct player width, compact preview/review labels and internal scrolling for fixed-height themes.
+- Keep the optional local_efscorm full-window layout from overriding a validated Modalview frame.
+
+## 1.1.0
+
+- Native SCORM modal profile using the existing themes and native navigation.
+- Controlled modal close with progress commit, learning-object unload and acknowledged native tracking writes.
+- Responsive SCORM player sizing and contextual help.
+
+## 1.0.0
+
+First stable release for Moodle 4.5–5.3.
+
+- Activity dialogs with website, activity-type, course and individual activity preferences.
+- Global and course themes, reusable templates, a layout sketch and example previews.
+- Media sizing within configurable width and height limits, with a video template and native H5P Interactive Video support.
+- Independent indicator preferences for activity entries and activity links, including course overrides.
+- Optional Frontpage integration with course pages kept outside modal targets.
+- Native course backup and restore, separate course-theme management permission and contextual help.

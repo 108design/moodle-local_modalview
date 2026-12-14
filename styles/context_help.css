@@ -1,0 +1,77 @@
+.local-modalview-context-help[hidden] { display: none; }
+.local-modalview-context-help {
+    position: fixed; inset-block-start: var(--local-modalview-help-top, 4rem); inset-block-end: 1rem;
+    inset-inline-end: 1rem; width: 24rem; max-width: calc(100vw - 2rem); display: flex; flex-direction: column;
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #212529);
+    border: 1px solid var(--bs-border-color, #dee2e6); border-radius: var(--bs-border-radius, .5rem);
+    box-shadow: 0 .25rem 1rem #0002; z-index: 1027;
+}
+.local-modalview-help-header {
+    display: grid; grid-template-columns: minmax(0, 1fr) 2.25rem; grid-template-rows: auto auto;
+    gap: .35rem 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+.local-modalview-help-choices { display: contents; }
+.local-modalview-help-choices label { grid-column: 1; grid-row: 1; font-size: .75rem; color: var(--bs-secondary-color, #6c757d); }
+.local-modalview-help-choices select { grid-column: 1; grid-row: 2; }
+.local-modalview-help-brand { grid-column: 2; grid-row: 1; justify-self: center; }
+.local-modalview-help-close { grid-column: 2; grid-row: 2; width: 2.25rem; height: 2.25rem; padding: 0; }
+.local-modalview-help-content { padding: 1rem; overflow-y: auto; min-height: 0; line-height: 1.6; }
+.local-modalview-help-content h3 { font-size: 1rem; font-weight: 600; }
+.local-modalview-help-navbar { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; min-height: 2.75rem; }
+@media (min-width: 992px) { body.local-modalview-help-open #page.drawers { margin-inline-end: 26rem; } }
+@media (max-width: 991.98px) { .local-modalview-context-help { width: calc(100vw - 2rem); } }
+
+/* BEGIN GENERATED HELP PANEL CONTROLS */
+/* Generated from tools/shared-ui/help_panel.css.in. */
+.local-modalview-context-help,
+.local-modalview-context-help * {
+    box-sizing: border-box;
+}
+.local-modalview-context-help {
+    min-width: 0;
+}
+.local-modalview-context-help .local-modalview-help-choices > select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 2.375rem;
+    min-height: 2.375rem;
+    margin: 0;
+    padding: .375rem .75rem;
+    border: 1px solid var(--bs-border-color, #8f959e);
+    border-radius: .375rem;
+    background-color: var(--bs-body-bg, #fff);
+    background-image: none;
+    color: var(--bs-body-color, #212529);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    appearance: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.local-modalview-context-help .local-modalview-help-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.25rem;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    margin: 0;
+    padding: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+.local-modalview-context-help .local-modalview-help-close > svg {
+    display: block;
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+}
+/* END GENERATED HELP PANEL CONTROLS */

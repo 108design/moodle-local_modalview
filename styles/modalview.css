@@ -1,0 +1,123 @@
+.local-modalview-heading { display: inline-flex; align-items: center; gap: .35em; max-width: 100%; }
+.local-modalview-brand { width: 1em; height: 1em; flex: 0 0 auto; object-fit: contain; }
+.local-modalview-dialog .modal-dialog { max-width: min(72rem, calc(100vw - 2rem)); margin-block: 1rem; }
+.local-modalview-dialog .modal-dialog { display: flex; flex-direction: column; height: calc(100dvh - 2rem); }
+.local-modalview-dialog.local-modalview-position-centre:not(.local-modalview-maximised) .modal-dialog { justify-content: center; }
+.local-modalview-dialog.local-modalview-position-bottom:not(.local-modalview-maximised) .modal-dialog { justify-content: flex-end; }
+.local-modalview-dialog .modal-content { height: calc(100dvh - 2rem); overflow: hidden; background-color: var(--local-modalview-background, #fff); color: var(--local-modalview-foreground, #212529); }
+.local-modalview-dialog.local-modalview-height-custom:not(.local-modalview-maximised) .modal-content { height: min(var(--local-modalview-custom-height, 480px), calc(100dvh - 2rem)); }
+.local-modalview-dialog.local-modalview-height-content:not(.local-modalview-maximised) .modal-content { height: auto; max-height: calc(100dvh - 2rem); }
+.local-modalview-height-content:not(.local-modalview-maximised) .modal-body { flex: 0 1 auto; }
+.local-modalview-dialog.local-modalview-height-content:not(.local-modalview-maximised) iframe { height: var(--local-modalview-content-height, 24rem); flex: 0 1 auto; min-height: 3rem; }
+.local-modalview-dialog .modal-header { padding: .5rem .75rem; gap: .5rem; min-height: 3rem; }
+.local-modalview-dialog .modal-title { display: flex; align-items: center; gap: .5rem; min-width: 0; font-size: var(--local-modalview-title-size, 1.25rem); flex: 1; }
+.local-modalview-dialog .modal-title .local-modalview-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.local-modalview-dialog .modal-body { display: flex; flex-direction: column; padding: 0; min-height: 0; background-color: var(--local-modalview-background, #fff); }
+.local-modalview-dialog .modal-header { background: var(--local-modalview-header-background, #fff); color: var(--local-modalview-header-foreground, #212529); }
+.local-modalview-dialog .local-modalview-action { color: inherit; }
+.local-modalview-surface-site { --local-modalview-background: var(--bs-body-bg, #fff); --local-modalview-foreground: var(--bs-body-color, #212529); --local-modalview-header-background: var(--bs-body-bg, #fff); --local-modalview-header-foreground: var(--bs-body-color, #212529); }
+.local-modalview-dialog .modal-footer { display: none; }
+.local-modalview-toolbar { display: flex; align-items: center; gap: .25rem; }
+.local-modalview-action { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: .35rem; }
+.local-modalview-action svg { display: block; width: 1rem; height: 1rem; pointer-events: none; }
+.local-modalview-icon { width: 1.5rem; height: 1.5rem; flex: none; }
+.local-modalview-dialog iframe { width: 100%; height: 100%; flex: 1; border: 0; min-height: 0; background-color: var(--local-modalview-background, #fff); }
+.local-modalview-message { padding: 1rem; margin: 0; }
+.local-modalview-dialog.local-modalview-standard .modal-dialog { max-width: min(52rem, calc(100vw - 2rem)); }
+.local-modalview-dialog.local-modalview-customwidth:not(.local-modalview-maximised) .modal-dialog { width: min(var(--local-modalview-custom-width, 960px), calc(100vw - 2rem)); min-width: min(200px, calc(100vw - 2rem)); max-width: calc(100vw - 2rem); height: calc(100dvh - 2rem); margin: 1rem auto; }
+.local-modalview-dialog.local-modalview-height-custom:not(.local-modalview-maximised) .modal-content { min-height: min(3rem, calc(100dvh - 2rem)); }
+.local-modalview-dialog.local-modalview-customwidth:not(.local-modalview-maximised) .modal-content { max-height: calc(100dvh - 2rem); }
+.local-modalview-dialog.local-modalview-maximised .modal-dialog { max-width: 100vw; width: 100vw; height: 100dvh; margin: 0; }
+.local-modalview-dialog.local-modalview-maximised .modal-content { height: 100dvh; border-radius: 0; }
+/* Solid document floor; activity-owned surfaces remain above the embedded page shell. */
+body.local-modalview-frame { margin: 0; background: var(--local-modalview-background, #fff); color: var(--local-modalview-foreground, #212529); }
+body.local-modalview-frame.local-modalview-height-content,
+.local-modalview-frame.local-modalview-height-content #page,
+.local-modalview-frame.local-modalview-height-content #page-wrapper { height: auto; min-height: 0; }
+.local-modalview-frame #page,
+.local-modalview-frame #page-wrapper { margin: 0; background: var(--local-modalview-background, #fff); }
+.local-modalview-frame .embedded-main { padding: var(--local-modalview-padding, 12px); }
+.local-modalview-recovery { gap: .5rem; }
+.local-modalview-dialog.local-modalview-overlay .modal-header { position: absolute; inset-block-start: .25rem; inset-inline-end: .25rem; z-index: 2; padding: .125rem .25rem; min-height: 0; gap: .125rem; border: 1px solid currentColor; border-radius: .375rem; }
+.local-modalview-actionrow .modal-header { min-height: 0; padding: .125rem .25rem; justify-content: flex-end; border-bottom: 0; }
+.local-modalview-overlay .modal-title,
+.local-modalview-actionrow .modal-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.local-modalview-overlay .local-modalview-toolbar,
+.local-modalview-actionrow .local-modalview-toolbar { gap: .125rem; }
+.local-modalview-overlay .local-modalview-action,
+.local-modalview-actionrow .local-modalview-action { width: 1.5rem; height: 1.5rem; padding: .25rem; }
+.local-modalview-overlay .local-modalview-action svg,
+.local-modalview-actionrow .local-modalview-action svg { width: .875rem; height: .875rem; }
+/* Theme-owned chrome only: module footers, grading controls and native activity content remain intact. */
+.local-modalview-frame #page-footer,
+.local-modalview-frame #footnote { display: none; }
+.local-modalview-completion { padding: .75rem; border-top: 1px solid var(--bs-border-color, #dee2e6); }
+.local-modalview-navigation { padding: .75rem; }
+@media (max-width: 767.98px) {
+    .local-modalview-dialog .modal-dialog,
+    .local-modalview-dialog.local-modalview-standard .modal-dialog { width: 100vw; max-width: 100vw; margin: 0; }
+    .local-modalview-dialog .modal-dialog { height: 100dvh; }
+    .local-modalview-dialog .modal-content { height: 100dvh; border-radius: 0; }
+    .local-modalview-dialog.local-modalview-height-content:not(.local-modalview-maximised) .modal-content { max-height: 100dvh; }
+    .local-modalview-dialog.local-modalview-height-custom:not(.local-modalview-maximised) .modal-content { height: min(var(--local-modalview-custom-height, 480px), 100dvh); }
+    .local-modalview-frame .embedded-main { padding: min(var(--local-modalview-padding, 12px), 16px); }
+}
+.local-modalview-dialog.local-modalview-border-custom .modal-content { border: var(--local-modalview-border-width, 1px) solid var(--local-modalview-border-colour, #dee2e6); }
+.local-modalview-dialog.local-modalview-border-none .modal-content { border: 0; }
+/* Replace only the modal container's native focus ring; controls keep their own focus styles. */
+.local-modalview-dialog.local-modalview-outline-custom .modal-dialog:is(:focus, .focus) { outline: 0; }
+.local-modalview-dialog.local-modalview-outline-custom .modal-dialog:is(:focus, .focus) .modal-content { outline: 0; box-shadow: 0 0 0 var(--local-modalview-outline-width, 4px) var(--local-modalview-outline-colour, #312450); }
+.local-modalview-dialog.local-modalview-title-customweight .modal-title { font-weight: var(--local-modalview-title-weight, 400); }
+/* Media limits include the entire dialog, on small screens as well as desktops. */
+.local-modalview-dialog.local-modalview-media:not(.local-modalview-maximised) .modal-dialog { width: var(--local-modalview-media-width, 80vw); min-width: 0; max-width: calc(100vw - 2rem); margin: 1rem auto; height: calc(100dvh - 2rem); }
+.local-modalview-dialog.local-modalview-media:not(.local-modalview-maximised) .modal-content { height: var(--local-modalview-media-height, 60vh); max-height: calc(100dvh - 2rem); }
+.local-modalview-dialog.local-modalview-media:not(.local-modalview-maximised) .modal-body { flex: 1; min-height: 0; overflow: auto; }
+.local-modalview-dialog.local-modalview-media:not(.local-modalview-maximised) iframe { flex: 1; height: 100%; min-height: 0; }
+body.local-modalview-media-frame,
+.local-modalview-media-frame #page,
+.local-modalview-media-frame #page-wrapper { height: auto; min-height: 0; }
+.local-modalview-media-frame .mediaplugin,
+.local-modalview-media-frame .mediaplugin_videojs { width: 100%; max-width: none; margin: 0; }
+.local-modalview-media-frame .mediaplugin_videojs > div { max-width: none !important; width: 100%; }
+.local-modalview-media-frame .box:has(.local-modalview-media-target) { padding: 0 !important; }
+.local-modalview-media-frame .local-modalview-media-target { display: block; width: 100% !important; height: auto !important; max-width: 100% !important; padding-top: 0 !important; aspect-ratio: var(--local-modalview-media-ratio, 16 / 9); margin: 0; }
+.local-modalview-media-frame video.local-modalview-media-target,
+.local-modalview-media-frame .local-modalview-media-target video { object-fit: contain; }
+.local-modalview-media-frame .local-modalview-media-target:fullscreen { width: 100% !important; height: 100% !important; aspect-ratio: auto; }
+/* Native H5P keeps its resize/interaction height; discard only empty action spacing and inline baseline space. */
+.local-modalview-media-frame iframe.h5p-player { display: block; }
+.local-modalview-media-frame .embedded-main > span#maincontent:empty { height: 0; }
+.local-modalview-media-frame .d-flex:has(+ iframe.h5p-player):not(:has(*)) { display: none !important; }
+.local-modalview-sample-media { display: grid; place-items: center; aspect-ratio: var(--local-modalview-media-ratio, 16 / 9); width: 100%; background: #19212a; color: #fff; }
+.local-modalview-sample-media svg { width: 12%; max-width: 3rem; height: auto; }
+/* Only Moodle's SCORM player shell is adapted. Package DOM, navigation and scrollbars remain native. */
+.local-modalview-scorm-frame #scormpage,
+.local-modalview-scorm-frame #tocbox,
+.local-modalview-scorm-frame #scorm_layout,
+.local-modalview-scorm-frame #scorm_content,
+.local-modalview-scorm-frame .embedded-main { height: auto !important; min-height: 0; }
+.local-modalview-scorm-frame#page-mod-scorm-player #scormpage #scorm_object { display: block; width: 100%; height: var(--local-modalview-scorm-height, 480px) !important; border: 0; }
+.local-modalview-scorm-frame#page-mod-scorm-player #scormpage #scorm_object.local-modalview-scorm-stage-crop { width: calc(100% + 2 * var(--local-modalview-stage-inset)); height: calc(var(--local-modalview-scorm-height, 480px) + 2 * var(--local-modalview-stage-inset)) !important; margin: calc(-1 * var(--local-modalview-stage-inset)); clip-path: inset(var(--local-modalview-stage-inset)); }
+.local-modalview-scorm-frame #scorm_content:has(> .local-modalview-scorm-stage-crop) { overflow: hidden; }
+.local-modalview-scorm-frame #scorm_layout { margin-bottom: 0; }
+.local-modalview-scorm-frame#page-mod-scorm-player #scormtop { height: auto; min-height: 0; }
+.local-modalview-scorm-frame #scormmode { font-size: .875rem; line-height: 1.4; margin: 0; padding: .25rem .5rem; }
+.local-modalview-scormtoc-hide #scormtop:has(#scormmode),
+.local-modalview-scorm-frame #scormtop:has(#scormmode):not(:has(#scormnav)) { margin-bottom: 0 !important; }
+/* Reserve space for the theme's overlay actions beside Moodle's native exit button. */
+.local-modalview-scorm-frame .d-flex.flex-row-reverse:has(+ #scormpage) { position: sticky; top: 0; z-index: 5; background: var(--local-modalview-background, #fff); }
+.local-modalview-scorm-overlay .d-flex.flex-row-reverse:has(+ #scormpage) { padding-inline-end: 7rem; }
+.local-modalview-scormheader-hide .d-flex.flex-row-reverse:has(+ #scormpage),
+.local-modalview-scormheader-hide #scorm_toc_title { display: none !important; }
+.local-modalview-scormtoc-hide #scorm_toc,
+.local-modalview-scormtoc-hide #scorm_toc_toggle,
+.local-modalview-scormtoc-hide #scormnav { display: none !important; }
+.local-modalview-scormtoc-hide #scorm_content { width: 100% !important; margin: 0 !important; }
+.local-modalview-scormnavigation-hide #scorm_navpanel { display: none !important; }
+.local-modalview-scormnavigation-hide .local-modalview-scorm-floating-navigation { display: none !important; }
+.local-modalview-scormtoc-hide #scormtop:not(:has(#scormmode)) { display: none; }
+/* Optional standalone SCORM add-on: keep its header in document flow inside a validated Modalview frame. */
+.local-modalview-scorm-frame #local-efscorm-bar { position: sticky; inset: auto; top: 0; height: auto; min-height: 3rem; }
+.local-modalview-scorm-overlay #local-efscorm-bar { padding-inline-end: 7rem; }
+.local-modalview-scormheader-hide #local-efscorm-bar { display: none !important; }
+.local-modalview-scorm-frame .local-efscorm-coreexit { display: none; }

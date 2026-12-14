@@ -1,0 +1,104 @@
+.local-modalview-sketch-toolbar {
+    position: sticky;
+    z-index: 1031;
+    inset-block-start: max(4.25rem, calc(var(--navbar-height, 60px) + .5rem));
+    display: flex;
+    justify-content: flex-end;
+    margin-block: .5rem 1rem;
+    pointer-events: none;
+}
+.local-modalview-sketch-toolbar > .btn {
+    min-block-size: 2.75rem;
+    padding: .375rem .85rem;
+    color: var(--local-108design-on-accent, #fff);
+    background: var(--local-108design-accent, #312450);
+    border: 1px solid var(--local-108design-accent, #312450);
+    border-radius: .5rem;
+    box-shadow: 0 .2rem .65rem rgba(0, 0, 0, .22);
+    font-weight: 600;
+    pointer-events: auto;
+}
+.local-modalview-sketch-toolbar > .btn:is(:hover, :active, [aria-expanded="true"]) {
+    color: var(--local-108design-accent, #312450);
+    background: var(--local-108design-accent-soft, #dbd2ea);
+}
+.local-modalview-sketch-toolbar > .btn:focus-visible {
+    outline: 2px solid var(--local-108design-accent, #312450);
+    outline-offset: 2px;
+}
+.local-modalview-sketch-open {
+    padding-block-end: 43vh;
+}
+.local-modalview-sketch-pane {
+    --fp-sketch-segment: #a25612;
+    --fp-sketch-media: #6855a1;
+    --fp-sketch-content: #14796d;
+    position: fixed;
+    z-index: 1030;
+    inset: auto .65rem .65rem;
+    display: grid;
+    gap: .65rem;
+    max-height: 40vh;
+    overflow: auto;
+    padding: .8rem;
+    color: var(--bs-body-color, #212529);
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .65rem;
+    box-shadow: 0 .35rem 1.2rem rgba(0, 0, 0, .16);
+}
+.local-modalview-sketch-pane[hidden] { display: none; }
+.local-modalview-sketch-open.local-modalview-sketch-wide {
+    padding-inline-end: 25rem;
+    padding-block-end: 0;
+}
+.local-modalview-sketch-open.local-modalview-sketch-wide > .local-modalview-sketch-toolbar {
+    margin-inline-end: -25rem;
+}
+.local-modalview-sketch-wide > .local-modalview-sketch-pane {
+    inset: max(7.5rem, calc(var(--navbar-height, 60px) + 3.75rem)) auto auto;
+    inset-inline-end: var(--fp-sketch-edge, 1rem);
+    width: 23.5rem;
+    max-height: calc(100vh - max(8.25rem, calc(var(--navbar-height, 60px) + 4.5rem)));
+}
+.local-modalview-sketch-pane > [data-sketch-title] {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+.local-modalview-sketch-legend {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.local-modalview-theme-editor [data-sketch-area="segment"] { --fp-sketch-accent: var(--fp-sketch-segment, #a25612); }
+.local-modalview-theme-editor [data-sketch-area="media"] { --fp-sketch-accent: var(--fp-sketch-media, #6855a1); }
+.local-modalview-theme-editor [data-sketch-area="content"] { --fp-sketch-accent: var(--fp-sketch-content, #14796d); }
+.local-modalview-theme-editor [data-sketch-area="structure"] { --fp-sketch-accent: #1d5d9c; }
+.local-modalview-theme-editor [data-sketch-area="navigation"] { --fp-sketch-accent: #9c3368; }
+.local-modalview-theme-editor [data-sketch-area="controls"] { --fp-sketch-accent: #536521; }
+.local-modalview-theme-editor [data-sketch-area="caption"] { --fp-sketch-accent: #774842; }
+.local-modalview-theme-editor [data-sketch-area="heading"] { --fp-sketch-accent: #9d3e39; }
+.local-modalview-theme-editor [data-sketch-area="spacing"] { --fp-sketch-accent: #566274; }
+.local-modalview-theme-editor .fitem[data-sketch-area],
+.local-modalview-theme-editor .local-modalview-sketch-legend > li {
+    border-inline-start: .32rem solid var(--fp-sketch-accent);
+    border-radius: .55rem;
+    background-color: color-mix(in srgb, var(--fp-sketch-accent) 5%, var(--bs-body-bg, #fff));
+    padding-block: 10px;
+}
+.local-modalview-theme-editor .fitem[data-sketch-area]:is(:focus-within, :hover) {
+    background-color: color-mix(in srgb, var(--fp-sketch-accent) 10%, var(--bs-body-bg, #fff));
+}
+.local-modalview-theme-editor .local-modalview-sketch-legend > li {
+    font-size: .875rem;
+    padding-inline: .5rem;
+}
+.local-modalview-theme-editor .local-modalview-sketch-legend > li.is-active {
+    background-color: color-mix(in srgb, var(--fp-sketch-accent) 20%, var(--bs-body-bg, white));
+}

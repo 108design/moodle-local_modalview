@@ -1,0 +1,38 @@
+.local-modalview-theme-toolbar { display: flex; justify-content: flex-end; align-items: center; margin-block: 0 1rem; }
+.local-modalview-theme-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-block: 1rem; }
+.local-modalview-theme-heading { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.local-modalview-theme-table { container: modalview-theme-table / inline-size; }
+.local-modalview-theme-heading-row > .local-modalview-sketch-toolbar { position: static; flex: none; margin: 0; }
+.local-modalview-theme-heading-row > .local-modalview-sketch-toolbar.local-modalview-sketch-docked { position: fixed; }
+.local-modalview-sketch-toolbar > [data-sketch-help] { pointer-events: auto; align-self: center; margin-inline-start: .35rem; }
+.local-modalview-theme-editor .local-modalview-sketch-pane { max-height: min(40vh, var(--local-modalview-sketch-space, 40vh)); }
+.local-modalview-theme-editor .local-modalview-sketch-wide > .local-modalview-sketch-pane { inset-block-start: var(--local-modalview-sketch-top, 8rem); max-height: var(--local-modalview-sketch-space, 70vh); }
+.local-modalview-sketch-toggle-space { display: none; }
+.local-modalview-sketch-wide .local-modalview-sketch-toggle-space { display: block; min-height: 2.75rem; }
+.local-modalview-theme-actions-cell { width: 10rem; min-width: 6rem; container: modalview-actions / inline-size; }
+.local-modalview-theme-actions { display: grid; grid-template-columns: repeat(4, 1.75rem); gap: .25rem; }
+.local-modalview-theme-actions .action-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; margin: 0; }
+.local-modalview-theme-actions .icon { margin: 0; }
+@container modalview-actions (max-width: 7.74rem) {
+    .local-modalview-theme-actions { grid-template-columns: repeat(2, 1.75rem); }
+}
+@container modalview-theme-table (max-width: 36rem) {
+    .local-modalview-theme-actions-cell { width: 6rem; }
+    .local-modalview-theme-actions { grid-template-columns: repeat(2, 1.75rem); }
+}
+.local-modalview-sample-content { padding: var(--local-modalview-padding, 12px); }
+.local-modalview-sketch { display: block; width: 100%; max-height: 12rem; }
+.local-modalview-sketch-window { fill: var(--bs-tertiary-bg, #e9ecef); stroke: var(--bs-border-color, #adb5bd); }
+.local-modalview-sketch [data-sketch-modal] { fill: var(--local-modalview-background, #fff); stroke: #8c939b; }
+.local-modalview-sketch [data-sketch-header] { fill: var(--local-modalview-header-background, #fff); }
+.local-modalview-sketch [data-sketch-titlebar], .local-modalview-sketch [data-sketch-actions] { fill: var(--local-modalview-header-foreground, #212529); }
+.local-modalview-sketch [data-sketch-part="content"] { fill: var(--local-modalview-foreground, #212529); opacity: .6; }
+.local-modalview-sketch [data-sketch-padding] { fill: none; stroke: var(--bs-primary, #312450); stroke-dasharray: 3 2; opacity: .4; }
+.local-modalview-sketch [data-sketch-part].is-active { stroke: var(--fp-sketch-accent, var(--bs-primary, #312450)); stroke-width: 2; }
+.local-modalview-sketch-legend > li > button { border: 0; background: transparent; padding: 0; color: inherit; font: inherit; text-align: start; }
+.local-modalview-sketch-legend > li.is-active { outline: 2px solid var(--bs-primary, #312450); }
+.local-modalview-theme-editor .fitem[data-sketch-area] { scroll-margin-block-start: 9rem; }
+.local-modalview-rule-theme-control { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; }
+.local-modalview-rule-theme-control > select { min-width: 0; }
+.local-modalview-rule-preview { flex: none; }
+.local-modalview-rule-preview .icon { margin: 0; }
