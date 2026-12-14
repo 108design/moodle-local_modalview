@@ -23,9 +23,7 @@ final class scorm {
         if ($reporter || !has_capability('mod/scorm:skipview', $cm->context)) {
             return '';
         }
-        $efdirect = \core_component::get_component_directory('local_efscorm')
-            && get_config('local_efscorm', 'enabled') && get_config('local_efscorm', 'directentry');
-        return $efdirect || (int)$record->skipview === (int)SCORM_SKIPVIEW_ALWAYS
+        return (int)$record->skipview === (int)SCORM_SKIPVIEW_ALWAYS
             || ((int)$record->skipview === (int)SCORM_SKIPVIEW_FIRST && !scorm_has_tracks($record->id, $USER->id))
             ? 'normal' : '';
     }

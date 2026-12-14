@@ -1,5 +1,9 @@
 # Changes
 
+## 1.5.0
+
+- **Use activity settings** now follows the SCORM activity even when another player requests direct entry.
+
 ## 1.4.0
 
 - This release adds the Moodle Marketplace distribution permission, clarifies how usage rights can end and updates the file headers. The guide now covers SCORM progress, quiz results and a limitation when switching learning objects in Moodle 5.3.

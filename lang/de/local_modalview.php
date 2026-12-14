@@ -264,7 +264,7 @@ $string['profile_scorm'] = 'SCORM – nur Paketinhalt';
 
 $string['display_scormentry'] = 'SCORM-Einstieg';
 
-$string['display_scormentry_help'] = 'Aktivitätseinstellung übernehmen oder das Paket direkt über sein natives Startformular öffnen. Bei Berichtsrechten wird die Vorschau verwendet, sofern verfügbar. Moodle prüft Verfügbarkeit, Versuche und Zugriff weiterhin. Ein aktives Direct-SCORM-Player-Plugin wird berücksichtigt.';
+$string['display_scormentry_help'] = 'Bei „Aktivitätseinstellung übernehmen“ legt die SCORM-Aktivität fest, ob Lernende die Einstiegsseite beim ersten Aufruf, bei jedem Aufruf oder nie überspringen. „Direkt ins Lernpaket“ nutzt das Moodle-Startformular. Wer Berichte einsehen darf, öffnet dabei die Vorschau, sofern sie verfügbar ist. Moodle prüft weiterhin Verfügbarkeit, Versuche und Zugriff.';
 
 $string['scorm_direct'] = 'Direkt ins Lernpaket';
 

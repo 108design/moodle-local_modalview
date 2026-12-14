@@ -24,21 +24,32 @@ final class scorm_test extends \advanced_testcase {
         $this->assertSame('normal', local\scorm::entry_mode($cm, local\themes::options('scorm')));
     }
 
-    public function test_optional_direct_player_setting_is_respected_for_learners(): void {
+    public function test_native_entry_follows_activity_even_with_another_player_enabled(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/mod/scorm/locallib.php');
         $this->resetAfterTest();
         $this->setAdminUser();
-        if (!\core_component::get_component_directory('local_efscorm')) {
-            $this->markTestSkipped('Optional player is not installed in this reference');
-        }
         $course = $this->getDataGenerator()->create_course();
-        $activity = $this->getDataGenerator()->create_module('scorm', ['course' => $course->id, 'skipview' => 0]);
+        $activity = $this->getDataGenerator()->create_module('scorm', [
+            'course' => $course->id,
+            'skipview' => SCORM_SKIPVIEW_NEVER,
+        ]);
         $user = $this->getDataGenerator()->create_and_enrol($course, 'student');
         $this->setUser($user);
         $cm = get_fast_modinfo($course)->get_cm($activity->cmid);
+        $native = local\themes::options('compact');
         set_config('enabled', 1, 'local_efscorm');
         set_config('directentry', 1, 'local_efscorm');
-        $this->assertSame('normal', local\scorm::entry_mode($cm, local\themes::options('compact')));
-        set_config('enabled', 0, 'local_efscorm');
-        $this->assertSame('', local\scorm::entry_mode($cm, local\themes::options('compact')));
+
+        $this->assertSame('', local\scorm::entry_mode($cm, $native));
+        $this->assertSame('normal', local\scorm::entry_mode($cm, local\themes::options('scorm')));
+
+        $DB->set_field('scorm', 'skipview', SCORM_SKIPVIEW_FIRST, ['id' => $activity->id]);
+        $this->assertSame('normal', local\scorm::entry_mode($cm, $native));
+        scorm_get_attempt($user->id, $activity->id, 1);
+        $this->assertSame('', local\scorm::entry_mode($cm, $native));
+
+        $DB->set_field('scorm', 'skipview', SCORM_SKIPVIEW_ALWAYS, ['id' => $activity->id]);
+        $this->assertSame('normal', local\scorm::entry_mode($cm, $native));
     }
 }

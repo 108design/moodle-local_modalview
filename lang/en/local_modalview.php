@@ -264,7 +264,7 @@ $string['profile_scorm'] = 'SCORM – package only';
 
 $string['display_scormentry'] = 'SCORM entry';
 
-$string['display_scormentry_help'] = 'Use the activity setting or open the package directly through its native start form. For users with report access, preview is used when available. Availability, attempts and package access remain checked by Moodle. An active Direct SCORM player plug-in is respected.';
+$string['display_scormentry_help'] = 'With "Use activity settings", the SCORM activity determines whether learners skip the entry page on their first visit, on every visit or never. "Open the package directly" uses the Moodle start form and opens a preview for users with report access when available. Moodle still checks availability, attempts and access.';
 
 $string['scorm_direct'] = 'Open the package directly';
 

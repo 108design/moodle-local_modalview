@@ -63,6 +63,8 @@ Learners now go straight from the course to the maximised package. **Close activ
 
 If learners need Moodle’s contents tree to move between learning objects, choose **Use activity settings** for **Moodle SCORM contents**. You can set the header and the previous and next controls independently.
 
+For **SCORM entry**, choose **Use activity settings** to follow the SCORM activity. It determines whether learners skip the entry page on their first visit, on every visit or never. **Opening size** controls whether the dialog starts maximised.
+
 ### Progress and attempts
 
 Moodle checks access and attempt limits. When a learner closes the dialog, Modalview keeps the player available while the learning object finishes and Moodle acknowledges its progress updates. If saving fails, choose **Try saving again**. **Close anyway** can discard unsaved progress. Closing the browser itself follows the behaviour of the package and Moodle.
