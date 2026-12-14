@@ -27,7 +27,7 @@ The first two images show the same slide in the German iSpring course *Cybersecu
 | --- | --- |
 | [![Course themes list with separate Video and SCORM templates and actions to preview or duplicate each one](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/themes.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/themes.jpg) | [![The colour picker shows the player background colour next to the theme layout preview](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/colours.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/colours.jpg) |
 
-| SCORM · Keep the package controls | Activity · Start in Focusmode |
+| SCORM · Hide or keep package controls | Activity · Start in Focusmode |
 | --- | --- |
 | [![Direct entry with the Moodle SCORM header, contents and navigation hidden](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/scorm-settings.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/scorm-settings.jpg) | [![The activity uses In a modal with Opening size set to Maximised](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/opening-size.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/opening-size.jpg) |
 
