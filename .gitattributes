@@ -98,8 +98,14 @@
 "/docs/branding" export-ignore -export-subst
 "/docs/branding/logo.svg" export-ignore -export-subst
 "/docs/screenshots" export-ignore -export-subst
-"/docs/screenshots/field-notes.jpg" export-ignore -export-subst
-"/docs/screenshots/tidal-rhythms.jpg" export-ignore -export-subst
+"/docs/screenshots/book.jpg" export-ignore -export-subst
+"/docs/screenshots/colours.jpg" export-ignore -export-subst
+"/docs/screenshots/opening-size.jpg" export-ignore -export-subst
+"/docs/screenshots/page.jpg" export-ignore -export-subst
+"/docs/screenshots/scorm-focusmode.jpg" export-ignore -export-subst
+"/docs/screenshots/scorm-modal.jpg" export-ignore -export-subst
+"/docs/screenshots/scorm-settings.jpg" export-ignore -export-subst
+"/docs/screenshots/themes.jpg" export-ignore -export-subst
 "/index.php" -export-ignore -export-subst
 "/lang" -export-ignore -export-subst
 "/lang/de" -export-ignore -export-subst
