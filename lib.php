@@ -52,7 +52,8 @@ function local_modalview_coursemodule_standard_elements($formwrapper, $mform): v
     }
     // Keep later plugins' shared fields in their existing region, outside this plugin's own section.
     if ($mform->elementExists('modstandardelshdr')) {
-        foreach (['header', 'mode', 'profile', 'initialstate', 'colours', 'background', 'headerbackground', 'present', 'effective'] as $suffix) {
+        foreach (['header', 'mode', 'profile', 'mediafallback', 'mediafallbackcustom', 'initialstate', 'colours',
+                'background', 'headerbackground', 'present', 'effective'] as $suffix) {
             $name = 'local_modalview_' . $suffix;
             $mform->insertElementBefore($mform->removeElement($name, false), 'modstandardelshdr');
         }

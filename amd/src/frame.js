@@ -118,7 +118,7 @@ export const init = config => {
         }
     });
     if (config.media && !scorm && !config.scormlaunch) {
-        watchFrame(config.media, send);
+        watchFrame(config.media, send, config.mediafallback);
     }
     if (config.height === 'content' && !config.media && !scorm && !config.scormlaunch) {
         let queued = false;

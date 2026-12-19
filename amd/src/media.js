@@ -1,6 +1,7 @@
 // This file is part of Moodle - https://moodle.org/
 /** Bounded media geometry shared by real activity frames and theme previews. @module local_modalview/media
  * @copyright 2026 Andreas Giesen @license See LICENSE.md */
+import {inspect as inspectVimp} from 'local_modalview/vimp_media';
 
 export const ratioValue = value => {
     const [width, height] = String(value).split(':').map(Number);
@@ -17,7 +18,8 @@ export const fit = (ratio, maxWidth, maxHeight, extraWidth = 0, extraHeight = 0)
 
 export const bindDialog = (element, options) => {
     if (options.sizing !== 'media') { return null; }
-    let metrics = {ratio: ratioValue(options.mediaratio), extraWidth: options.padding * 2, extraHeight: options.padding * 2};
+    let metrics = {ratio: ratioValue(options.mediafallback || options.mediaratio),
+        extraWidth: options.padding * 2, extraHeight: options.padding * 2};
     let pending = false;
     let stopped = false;
     const measure = () => {
@@ -59,7 +61,7 @@ export const bindDialog = (element, options) => {
 };
 
 /** Read one player, including native H5P's same-origin nested frames; never inspect a foreign document. */
-export const watchFrame = (choice, send) => {
+export const watchFrame = (choice, send, fallback = '') => {
     let target;
     let previous = '';
     let queued = false;
@@ -97,6 +99,20 @@ export const watchFrame = (choice, send) => {
         let media = videos.length === 1 ? videos[0] : videos.length === 0 && embeds.length === 1 ? embeds[0] : null;
         if (!media) { return; }
         const h5p = media.matches('iframe.h5p-player, iframe.h5p-iframe');
+        const vimp = inspectVimp(media, nativeDocument, fallback);
+        if (vimp?.unavailable) {
+            target?.classList.remove('local-modalview-media-target');
+            target = null;
+            const outside = Math.max(0, document.body.getBoundingClientRect().height - media.getBoundingClientRect().height);
+            Object.assign(media.style, {width: '100%', height: Math.max(100, innerHeight - outside) + 'px'});
+            media.setAttribute('scrolling', 'auto');
+            const identity = 'vimp-unavailable';
+            if (previous !== identity) {
+                previous = identity;
+                send('media', {ratio: ratioValue(fallback || '16:9'), extraWidth: 0, extraHeight: 100000});
+            }
+            return;
+        }
         let nativeExtras;
         if (h5p) {
             // H5P keeps control of its own height and interactions. Only observe its native same-origin tree.
@@ -128,13 +144,14 @@ export const watchFrame = (choice, send) => {
             nativeExtras.height += extra.height;
             media = player;
         }
-        const next = media.closest('.video-js') || media;
+        const next = vimp?.target || media.closest('.video-js') || media;
         if (target !== next || h5p) {
             target?.classList.remove('local-modalview-media-target');
             target = h5p ? null : next;
             target?.classList.add('local-modalview-media-target');
         }
-        let ratio = ratioValue(choice);
+        let ratio = ratioValue(choice === 'auto' ? fallback || '16:9' : choice);
+        if (choice === 'auto' && vimp) { ratio = vimp.ratio; }
         if (choice === 'auto' && media.videoWidth > 0 && media.videoHeight > 0) {
             ratio = media.videoWidth / media.videoHeight;
         }
@@ -158,6 +175,7 @@ export const watchFrame = (choice, send) => {
         if (event.origin === location.origin && [...frames].some(frame => event.source === frame.contentWindow)) { schedule(); }
     };
     window.addEventListener('message', resized);
+    window.addEventListener('resize', schedule, {passive: true});
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);
     const mutations = new MutationObserver(schedule);
@@ -171,6 +189,7 @@ export const watchFrame = (choice, send) => {
         frames.forEach(frame => frame.removeEventListener('load', schedule));
         frames.clear();
         window.removeEventListener('message', resized);
+        window.removeEventListener('resize', schedule);
         observer.disconnect();
         mutations.disconnect();
         documents.forEach(({observer, mutations}, doc) => {

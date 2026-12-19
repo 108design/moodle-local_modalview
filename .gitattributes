@@ -35,8 +35,12 @@
 "/amd/build/search_managers.min.js.map" -export-ignore -export-subst
 "/amd/build/theme_preview.min.js" -export-ignore -export-subst
 "/amd/build/theme_preview.min.js.map" -export-ignore -export-subst
+"/amd/build/type_list.min.js" -export-ignore -export-subst
+"/amd/build/type_list.min.js.map" -export-ignore -export-subst
 "/amd/build/ui.min.js" -export-ignore -export-subst
 "/amd/build/ui.min.js.map" -export-ignore -export-subst
+"/amd/build/vimp_media.min.js" -export-ignore -export-subst
+"/amd/build/vimp_media.min.js.map" -export-ignore -export-subst
 "/amd/src" -export-ignore -export-subst
 "/amd/src/activity_form.js" -export-ignore -export-subst
 "/amd/src/colour.js" -export-ignore -export-subst
@@ -51,7 +55,9 @@
 "/amd/src/search_bar.js" -export-ignore -export-subst
 "/amd/src/search_managers.js" -export-ignore -export-subst
 "/amd/src/theme_preview.js" -export-ignore -export-subst
+"/amd/src/type_list.js" -export-ignore -export-subst
 "/amd/src/ui.js" -export-ignore -export-subst
+"/amd/src/vimp_media.js" -export-ignore -export-subst
 "/backup" -export-ignore -export-subst
 "/backup/moodle2" -export-ignore -export-subst
 "/backup/moodle2/backup_local_modalview_plugin.class.php" -export-ignore -export-subst
@@ -65,6 +71,7 @@
 "/classes/form/theme.php" -export-ignore -export-subst
 "/classes/local" -export-ignore -export-subst
 "/classes/local/activity_navigation.php" -export-ignore -export-subst
+"/classes/local/activity_types.php" -export-ignore -export-subst
 "/classes/local/admin_branding.php" -export-ignore -export-subst
 "/classes/local/color_value.php" -export-ignore -export-subst
 "/classes/local/colour.php" -export-ignore -export-subst
@@ -130,12 +137,14 @@
 "/tests" -export-ignore -export-subst
 "/tests/activity_appearance_test.php" -export-ignore -export-subst
 "/tests/activity_navigation_test.php" -export-ignore -export-subst
+"/tests/activity_types_test.php" -export-ignore -export-subst
 "/tests/backup_test.php" -export-ignore -export-subst
 "/tests/course_themes_test.php" -export-ignore -export-subst
 "/tests/form_test.php" -export-ignore -export-subst
 "/tests/frontpage_test.php" -export-ignore -export-subst
 "/tests/indicators_test.php" -export-ignore -export-subst
 "/tests/launch_test.php" -export-ignore -export-subst
+"/tests/media_fallback_test.php" -export-ignore -export-subst
 "/tests/policy_test.php" -export-ignore -export-subst
 "/tests/scorm_test.php" -export-ignore -export-subst
 "/tests/themes_test.php" -export-ignore -export-subst

@@ -12,6 +12,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Pure cascade plus current module suitability; preferences never grant access. */
 final class policy {
+    /** Original types enabled by default; display support is tracked separately in activity_types. */
     public const NATIVE_TYPES = ['page', 'book', 'folder', 'frontpage', 'h5pactivity', 'scorm'];
     /** Appearance immediately above a site/type/course rule, for a read-only inherited preview. */
     public static function inherited_presentation(int $courseid, string $modname): array {
@@ -69,8 +70,7 @@ final class policy {
 
     /** Unknown types are configurable; generic embedding is explicitly enabled separately by an administrator. */
     public static function supported(\cm_info $cm): bool {
-        $additional = array_filter(explode(',', get_config('local_modalview', 'generictypes') ?: ''));
-        return in_array($cm->modname, [...self::NATIVE_TYPES, ...$additional], true) && $cm->url !== null;
+        return activity_types::status($cm->modname) === 'enabled' && $cm->url !== null;
     }
 
     public static function exclusion(\cm_info $cm): string {

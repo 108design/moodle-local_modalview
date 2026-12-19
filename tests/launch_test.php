@@ -69,6 +69,16 @@ final class launch_test extends \advanced_testcase {
         launch::create($cm, 0, 'syntheticdialog1234');
     }
 
+    public function test_blocked_native_type_cannot_start_through_the_endpoint(): void {
+        [$course, $module, $user] = $this->setup_activity();
+        $this->setAdminUser();
+        \local_modalview\local\activity_types::set_enabled('page', false);
+        $this->setUser($user);
+        $this->expectException(\moodle_exception::class);
+        $this->expectExceptionMessage(get_string('notmodal', 'local_modalview'));
+        \local_modalview\external\start::execute($module->cmid, 0, 'syntheticdialog1234');
+    }
+
     public function test_module_subpages_have_a_general_bounded_route_scope(): void {
         [$course, $module] = $this->setup_activity();
         $cm = launch::target($module->cmid);

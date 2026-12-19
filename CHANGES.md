@@ -1,5 +1,15 @@
 # Changes
 
+## 1.11.0
+
+- Include ViMP's existing media display adjustments in the support status. Its site-wide availability remains an independent administrator choice.
+
+## 1.10.0
+
+- Show display support and site-wide availability separately in the global and course activity type lists.
+- Allow administrators to block any activity type, including types with a tailored Modalview Focusmode display. A site-wide block takes precedence over course and activity opening preferences.
+- Keep existing type availability, themes and opening preferences when upgrading.
+
 ## 1.5.0
 
 - **Use activity settings** now follows the SCORM activity even when another player requests direct entry.

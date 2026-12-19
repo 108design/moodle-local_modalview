@@ -84,7 +84,7 @@ final class help {
                 'data-modalview-help-close' => '', 'aria-label' => get_string('closebuttontitle'),
             ]);
         $brand = \html_writer::empty_tag('img', ['src' => $OUTPUT->image_url('helpbrand', 'local_modalview'),
-            'alt' => 'Modalview', 'class' => 'local-modalview-help-brand', 'width' => 25, 'height' => 24]);
+            'alt' => get_string('pluginname', 'local_modalview'), 'class' => 'local-modalview-help-brand', 'width' => 25, 'height' => 24]);
         return \html_writer::tag('aside',
             \html_writer::tag('header', \html_writer::div($choices, 'local-modalview-help-choices') . $brand . $close,
                 ['class' => 'local-modalview-help-header'])

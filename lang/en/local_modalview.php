@@ -7,7 +7,7 @@
  * @copyright 2026 Andreas Giesen <andreas@108design.com>
  * @license   See LICENSE.md
  */
-$string['pluginname'] = 'Modalview';
+$string['pluginname'] = 'Modalview Focusmode';
 $string['profile_media'] = 'Video';
 $string['display_sizing'] = 'Sizing behaviour';
 $string['sizing_standard'] = 'Window or content';
@@ -30,7 +30,7 @@ $string['mode_inherit'] = 'Inherit';
 $string['mode_page'] = 'As a page';
 $string['mode_modal'] = 'In a modal';
 $string['profile'] = 'Modal theme';
-$string['profile_help'] = 'Choose a global theme, a theme from this course, or inherit the broader selection. This is independent of the opening preference. On Modalview settings pages, the preview icon shows the current choice without saving. Global themes are managed by administrators; course themes require the separate course theme permission.';
+$string['profile_help'] = 'Choose a global theme, a theme from this course, or inherit the broader selection. This is independent of the opening preference. On Modalview Focusmode settings pages, the preview icon shows the current choice without saving. Global themes are managed by administrators; course themes require the separate course theme permission.';
 $string['profile_inherit'] = 'Inherit';
 $string['profile_compact'] = 'Compact';
 $string['profile_information'] = 'With activity information';
@@ -65,14 +65,14 @@ $string['source_coursetype'] = 'activity type in this course';
 $string['source_activity'] = 'this activity';
 $string['reason_disabled'] = 'Activity modals are currently disabled for this website.';
 $string['reason_unavailable'] = 'This activity is not available in a modal.';
-$string['reason_unsupported'] = 'This activity type has not been enabled for modal display.';
+$string['reason_unsupported'] = 'This activity type is not enabled for modal display.';
 $string['reason_frontpagecourse'] = 'This activity is the Frontpage course page and always opens as a course page.';
 $string['reason_frontpageembedded'] = 'This Frontpage content is permanently embedded in its course.';
 $string['reason_frontpageadapter'] = 'This Frontpage version does not provide the required reader integration.';
 $string['newactivity'] = 'The effective setting is calculated after this activity is saved.';
 $string['cascade_desc'] = 'Opening preferences follow this order: website, website activity type, course, activity type in the course, individual activity. Each explicit setting overrides the broader setting. Access and display exclusions take precedence.';
 $string['types'] = 'Activity types';
-$string['types_desc'] = 'Type settings apply to all activities of that type. Individual activity settings remain available in each activity’s normal settings form.';
+$string['types_desc'] = 'Support and availability are separate. Users with website configuration permission can enable or block every activity type site-wide; opening and theme preferences follow the settings hierarchy.';
 $string['saved'] = 'Opening preferences saved.';
 $string['loading'] = 'Loading activity…';
 $string['openpage'] = 'Open as a page';
@@ -88,7 +88,7 @@ $string['busy'] = 'The activity is processing a submission. Wait for it to finis
 $string['opensmodal'] = 'Opens in a dialog';
 $string['notmodal'] = 'This activity currently opens as a page.';
 $string['toomanycontexts'] = 'Close an open activity dialog before opening another one.';
-$string['privacy:metadata'] = 'Modalview stores activity display configuration without user identifiers. Moodle manages temporary session navigation, completion and its own event records.';
+$string['privacy:metadata'] = 'Modalview Focusmode stores activity display configuration without user identifiers. Moodle manages temporary session navigation, completion and its own event records.';
 $string['helptopics'] = 'Help topics';
 $string['helpmore'] = 'More in the help panel';
 $string['help_inheritance'] = 'Inherited preferences';
@@ -96,13 +96,13 @@ $string['help_inheritance_brief'] = 'The main switch controls whether modals are
 $string['help_inheritance_article'] = '<p>“Enable activity modals” is the main switch. When it is off, every activity opens as a page, even if a course or activity has a saved modal preference. Saved preferences are retained.</p><p>When the switch is on, “Open by default” supplies the website default. “As a page” keeps ordinary Moodle views while allowing selected types, courses or activities to use modals. “In a modal” opens suitable activities in dialogs by default. Access restrictions and display exclusions always apply.</p><p>The order is website, website activity type, course, course activity type and individual activity. Each explicit setting overrides the broader setting. “Inherit” follows that broader setting.</p><p>The activity form shows its saved effective setting and source. Saving an inherited choice removes the previous exception.</p><p>“Modal indicators” separates activity entries from freely placed activity links. Each has a site default and an independent course override. Activity entries include course lists, the course index and Frontpage activity cards. Links in text remain separate. These preferences affect visible hint icons only; opening preferences and screen-reader announcements are retained.</p>';
 $string['help_appearance'] = 'Modal appearance';
 $string['help_appearance_brief'] = 'A modal theme determines the frame, visible information, colours and content padding.';
-$string['help_appearance_article'] = '<p>“Modal appearance” selects a theme whenever an activity opens in a modal, including exceptions to the website default “As a page”. Opening behaviour and theme selection inherit independently.</p><p>“Compact” uses a standard width and 12 px of content padding. “Ultracompact” uses 8 px of padding and smaller actions at the top right on a solid contrasting backing, without a title bar. “With activity information” uses a wide frame, 24 px of padding and the activity description. “Reading view” uses a wide frame, 32 px of padding and activity navigation. Completion controls remain available in all supplied templates.</p><p>The default base is solid white. “Follow site theme” uses the active Moodle theme’s background and text colours. Activity-owned backgrounds remain above the modal base.</p><p>Website navigation and the theme footer are omitted. Native submission and grading controls remain part of the activity. “Open as a page” leaves the dialog.</p><p>Under “Frame controls”, “Slim action bar” places the three compact icons in a separate row above the content, without a title. This keeps package controls in the top-right corner accessible. The row counts towards the maximum modal height. Existing title bars and overlays remain selectable.</p><p>“Opening size” defaults to “Not maximised”. “Maximised” starts the modal at the available browser window size, with its normal dimensions retained for Reduce. The activity form can inherit or override the theme’s start choice. Under “Colours”, activities can keep the theme colours or set their own two backgrounds with the same OKLCH-first picker. Text and icon contrast follows automatically. Course and module backups retain these activity exceptions.</p>';
+$string['help_appearance_article'] = '<p>“Modal appearance” selects a theme whenever an activity opens in a modal, including exceptions to the website default “As a page”. Opening behaviour and theme selection inherit independently.</p><p>“Compact” uses a standard width and 12 px of content padding. “Ultracompact” uses 8 px of padding and smaller actions at the top right on a solid contrasting backing, without a title bar. “With activity information” uses a wide frame, 24 px of padding and the activity description. “Reading view” uses a wide frame, 32 px of padding and activity navigation. Completion controls remain available in all supplied templates.</p><p>The default base is solid white. “Follow site theme” uses the active Moodle theme’s background and text colours. Activity-owned backgrounds remain above the modal base.</p><p>Website navigation and the theme footer are omitted. Native submission and grading controls remain part of the activity. “Open as a page” leaves the dialog.</p><p>Under “Frame controls”, “Slim action bar” places the three compact icons in a separate row above the content, without a title. This keeps package controls in the top-right corner accessible. The row counts towards the maximum modal height. Existing title bars and overlays remain selectable.</p><p>“Opening size” defaults to “Not maximised”. “Maximised” starts the modal at the available browser window size, with its normal dimensions retained for Reduce. The activity form can inherit or override the theme’s start choice. Under “Colours”, activities can keep the theme colours or set their own two backgrounds with the same OKLCH-first picker. Text and icon contrast follows automatically. Course and module backups retain these activity exceptions.</p><p>“Media fallback ratio” on an activity supplies missing media dimensions without changing the shared theme. With automatic sizing, reliable player dimensions take priority, followed by the activity fallback, the embed fallback and 16:9. A fixed theme ratio stays fixed. Tiny ViMP can store a fallback with each new embed. ViMP wrapper sizing retains the external player; connection guidance remains scrollable. Width and height limits, backgrounds and opening size still come from the selected theme and the permitted activity exceptions.</p>';
 $string['help_frontpage'] = 'Frontpage';
 $string['help_frontpage_brief'] = 'The selected Frontpage course page always stays a regular course page.';
 $string['help_frontpage_article'] = '<p>Independent published Frontpage activities can open in a modal. Accessible activity links from Frontpage can also use modal display.</p><p>The activity selected as a Frontpage course page is always excluded, including direct links to that activity. The course page itself can open other activities in dialogs. Permanently embedded content, editors and revision history keep their normal pages.</p>';
 $string['help_compatibility'] = 'Suitable activity views';
-$string['help_compatibility_brief'] = 'Opening preferences and technical suitability are checked separately.';
-$string['help_compatibility_article'] = '<p>Every installed activity type receives the shared opening preference. Additional types use ordinary pages until their generic profile is enabled by an administrator after checking.</p><p>The included profiles cover Page, Book, Folder, Moodle’s native H5P activity, SCORM and independent Frontpage activities. A modal never grants access to hidden or restricted content. A failed view retains a normal page link.</p><p>Native tabs and subpages inside the same activity can retain the modal. Moodle checks the actual activity context and permissions on each request. Pages outside that context continue as normal pages. Regular activity pages can also open suitable activity links from the same course in modals.</p>';
+$string['help_compatibility_brief'] = '“Support” describes the display; “Availability” shows whether the type can use modals. Administrators can enable or block every type site-wide through its row actions. Opening and theme preferences remain separate.';
+$string['help_compatibility_article'] = '<p>“Support” describes how an activity type is displayed. “Adapted by Modalview Focusmode” identifies activity-specific display adjustments. “General display” uses the activity’s ordinary embedded view. Support is independent of availability.</p><p>“Enabled” permits modals without requiring them. “Not enabled” blocks modals across all courses, including individual activity choices. Existing opening and theme preferences are retained. The main switch, course access and activity exclusions still apply.</p><p>Users with website configuration permission can enable or block every type through its row actions, including from the course list. The confirmation applies to the whole website. Course managers see both columns but cannot change site-wide availability. “Edit” changes opening and theme preferences in the current scope.</p><p>“As a page” is an opening preference: a more specific activity choice can override it. A site-wide block cannot be overridden by a course or activity. “Inherit” follows the next broader opening or theme setting. Hover over either icon or focus it with the keyboard to read its tooltip. Reload an open course page after changing availability.</p><p>Activity-specific adjustments cover Page, Book, Folder, Moodle’s native H5P activity, SCORM and independent Frontpage activities. ViMP also has tailored player adjustments when using “Fit media aspect ratio”. Its website-wide availability remains independent. Before enabling general display for another type, check its views, tabs, forms and assessment workflows. Native subpages can retain the modal when Moodle confirms the same activity context. Other destinations open as ordinary pages.</p>';
 $string['searchbarfilters'] = 'Filter';
 $string['searchbardisplay'] = 'Display';
 $string['searchbarreset'] = 'Reset filters';
@@ -113,13 +113,13 @@ $string['searchactivities'] = 'Search activity names';
 $string['defaultbehaviour'] = 'Default behaviour';
 $string['defaultopening'] = 'Open by default';
 $string['defaultopening_help'] = 'Choose the website default when “Enable activity modals” is on. “As a page” uses the ordinary Moodle view; activity type, course and individual activity settings can still choose “In a modal”. “In a modal” opens suitable activities in dialogs by default. Turning off “Enable activity modals” makes every activity open as a page, regardless of these preferences.';
-$string['activityopeningregion'] = 'Modalview opening behaviour';
+$string['activityopeningregion'] = 'Modalview Focusmode opening behaviour';
 $string['profile_reading'] = 'Reading view';
 $string['profile_site'] = 'Follow site theme';
 $string['themes'] = 'Themes';
 $string['help_themes'] = 'Manage modal themes';
 $string['help_themes_brief'] = 'Administrators define themes centrally. Editing a theme updates every place that selects it.';
-$string['help_themes_article'] = '<p>Administrators manage global themes in Modalview → Themes. Course editors with “Manage course modal themes” can use the course’s Themes tab to create course themes or copy supplied, global and course themes. A course copy is independent of its source and is offered only in its own course.</p><p>The course permission initially follows existing Modalview management permissions and can be withdrawn separately. Existing course themes remain selectable by people who can configure Modalview. Global themes can be copied from a course; editing the original requires site administration permission.</p><p>The outer focus outline controls the modal container’s focus ring. The inner border has separate settings. Buttons and form controls retain their own focus indicators. Custom colours use opaque OKLCH or HEX values; text and frame icons choose contrast automatically.</p><p>Each level from website to individual activity selects a complete theme or inherits the broader selection. Activities can additionally override the opening size and the two background colours. Saving a theme affects its uses in that scope. Only unused custom themes can be deleted. Supplied templates remain available as starting points.</p><p>Course backups include course themes. Restore copies and remaps them when the restoring user can manage themes in the destination course. Existing destination rules and global themes remain intact. Global theme references are retained if available; missing references use Compact. Without course theme authoring permission, unavailable course theme references also use Compact.</p>';
+$string['help_themes_article'] = '<p>Administrators manage global themes in Modalview Focusmode → Themes. Course editors with “Manage course modal themes” can use the course’s Themes tab to create course themes or copy supplied, global and course themes. A course copy is independent of its source and is offered only in its own course.</p><p>The course permission initially follows existing Modalview Focusmode management permissions and can be withdrawn separately. Existing course themes remain selectable by people who can configure Modalview Focusmode. Global themes can be copied from a course; editing the original requires site administration permission.</p><p>The outer focus outline controls the modal container’s focus ring. The inner border has separate settings. Buttons and form controls retain their own focus indicators. Custom colours use opaque OKLCH or HEX values; text and frame icons choose contrast automatically.</p><p>Each level from website to individual activity selects a complete theme or inherits the broader selection. Activities can additionally override the opening size and the two background colours. Saving a theme affects its uses in that scope. Only unused custom themes can be deleted. Supplied templates remain available as starting points.</p><p>Course backups include course themes. Restore copies and remaps them when the restoring user can manage themes in the destination course. Existing destination rules and global themes remain intact. Global theme references are retained if available; missing references use Compact. Without course theme authoring permission, unavailable course theme references also use Compact.</p>';
 $string['themes_desc'] = 'Themes define the complete modal appearance. Duplicate a supplied template or create a named theme. Editing a theme affects every rule that selects it.';
 $string['themeidentity'] = 'Theme';
 $string['themecolours'] = 'Colours';
@@ -232,7 +232,7 @@ $string['modalview:managethemes'] = 'Manage course modal themes';
 $string['coursethemechoice'] = 'Course theme: {$a}';
 $string['themeglobal'] = 'Global theme';
 $string['themecourse'] = 'Course theme';
-$string['coursethemes_desc'] = 'Course themes are available in this course only. Duplicate a supplied or global theme, or create a new course theme. Changing a course copy leaves its source theme unchanged. The separate “Manage course modal themes” permission controls editing; selecting available themes follows the course’s Modalview permission.';
+$string['coursethemes_desc'] = 'Course themes are available in this course only. Duplicate a supplied or global theme, or create a new course theme. Changing a course copy leaves its source theme unchanged. The separate “Manage course modal themes” permission controls editing; selecting available themes follows the course’s Modalview Focusmode permission.';
 
 $string['reason_scormpopup'] = 'This SCORM activity opens in a new window. Choose the native current-window setting to use its modal profile.';
 
@@ -297,3 +297,24 @@ $string['activitycolours'] = 'Colours';
 $string['activitycustomcolours'] = 'Custom';
 
 $string['activitycolours_help'] = '“Use theme” keeps the colours of the selected or inherited modal theme. “Custom” replaces only the modal background and title-bar or action-bar background for this activity. Text and icons automatically choose a contrasting colour. Activity content keeps its own colours; other theme settings remain unchanged. Returning to “Use theme” removes the colour exception.';
+$string['typeavailability'] = 'Availability';
+$string['typestatus_enabled'] = 'Enabled';
+$string['typestatus_disabled'] = 'Not enabled';
+$string['typeenable'] = 'Enable for modals site-wide';
+$string['typedisable'] = 'Block modals site-wide';
+$string['typeenableconfirm'] = 'Enable {$a} for modals across the website? Check its views, tabs, forms and assessment workflows first. Existing opening preferences will take effect. Course access and the main switch still apply.';
+$string['typedisableconfirm'] = 'Block modals for {$a} across the website? Activities will open as ordinary pages. Their saved opening and theme preferences will be retained.';
+$string['mediafallback'] = 'Media fallback ratio';
+$string['mediafallback_embed'] = 'From the embed, otherwise 16:9';
+$string['mediafallbackcustom'] = 'Custom ratio (width:height)';
+$string['mediafallback_help'] = 'Used with automatic media sizing when the player supplies no reliable dimensions. This activity value overrides an embed fallback; otherwise the embed value or 16:9 applies. Native video dimensions take priority. A fixed theme ratio stays fixed. Include any chapter interface in the fallback ratio. Modal width and height limits still apply. The native SCORM profile uses its own stage measurement.';
+$string['mediafallbackcustom_help'] = 'Enter positive whole numbers as width:height, for example 21:9. Each number can be 1–9999 and the resulting ratio must be between 1:20 and 20:1.';
+$string['mediafallbackinvalid'] = 'Enter a ratio such as 16:9, with values from 1 to 9999 and a result between 1:20 and 20:1.';
+
+$string['inheritshort'] = 'Inherit';
+
+$string['typesupport'] = 'Support';
+
+$string['typesupport_tailored'] = 'Adapted by Modalview Focusmode';
+
+$string['typesupport_generic'] = 'General display';

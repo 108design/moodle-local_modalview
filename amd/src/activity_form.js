@@ -27,6 +27,12 @@ export const init = () => {
             }
         }
     });
+    form.elements.namedItem('local_modalview_mediafallback')?.addEventListener('change', event => {
+        const input = form.elements.namedItem('local_modalview_mediafallbackcustom');
+        if (event.target.value === 'custom' && input.value.trim() === '') {
+            input.value = '16:9';
+        }
+    });
     const invalid = form.querySelector('[name^="local_modalview_"][aria-invalid="true"], '
         + '[name^="local_modalview_"].is-invalid');
     if (invalid) {

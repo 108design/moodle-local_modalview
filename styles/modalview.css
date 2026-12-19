@@ -121,3 +121,11 @@ body.local-modalview-media-frame,
 .local-modalview-scorm-overlay #local-efscorm-bar { padding-inline-end: 7rem; }
 .local-modalview-scormheader-hide #local-efscorm-bar { display: none !important; }
 .local-modalview-scorm-frame .local-efscorm-coreexit { display: none; }
+.local-modalview-types .local-modalview-type-state-column { width: 1%; text-align: center; white-space: nowrap; }
+.local-modalview-types .local-modalview-type-action-column { width: 1%; min-width: 4rem; white-space: nowrap; }
+.local-modalview-type-status { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; vertical-align: middle; }
+.local-modalview-type-status .icon { margin: 0; }
+.local-modalview-type-status:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: .125rem; }
+.local-modalview-type-actions { display: inline-flex; flex-wrap: nowrap; min-width: max-content; gap: .25rem; white-space: nowrap; }
+.local-modalview-type-actions .action-icon { display: inline-flex; flex: 0 0 1.75rem; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; margin: 0; }
+.local-modalview-type-actions .icon { margin: 0; }

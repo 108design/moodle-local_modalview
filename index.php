@@ -45,10 +45,25 @@ $PAGE->set_url($url);
 $PAGE->set_title(get_string('pluginname', 'local_modalview'));
 $baseurl = new moodle_url('/local/modalview/index.php', ['courseid' => $courseid]);
 $sitebase = !$courseid && $modname === '';
+$typeaction = optional_param('typeaction', '', PARAM_ALPHA);
+if ($typeaction !== '') {
+    require_capability('moodle/site:config', context_system::instance());
+    if ($tab !== 'settings' || $modname !== '' || !in_array($typeaction, ['enable', 'disable'], true)) {
+        throw new invalid_parameter_exception('Invalid activity type action');
+    }
+    \local_modalview\local\activity_types::validate_type($filtertype);
+    if (data_submitted() && optional_param('confirmtype', 0, PARAM_BOOL)) {
+        require_sesskey();
+        \local_modalview\local\activity_types::set_enabled($filtertype, $typeaction === 'enable');
+        $return = new moodle_url($baseurl);
+        $return->set_anchor('modalview-activity-types');
+        redirect($return, get_string('saved', 'local_modalview'), null, \core\output\notification::NOTIFY_SUCCESS);
+    }
+}
 $repository = new \local_modalview\local\repository();
 $form = null;
 $themespage = $tab === 'themes' ? new \local_modalview\output\themes_page($courseid) : null;
-if ($tab === 'settings') {
+if ($tab === 'settings' && $typeaction === '') {
     $form = new \local_modalview\form\rule($url, compact('courseid', 'modname', 'sitebase'));
     if ($form->is_cancelled()) {
         redirect($modname !== '' ? $baseurl : ($course ? new moodle_url('/course/view.php', ['id' => $courseid])
@@ -64,9 +79,6 @@ if ($tab === 'settings') {
             foreach (\local_modalview\local\indicators::form_values($data, true) as $key => $value) {
                 set_config($key . 'indicators', $value === 'show' ? 1 : 0, 'local_modalview');
             }
-            $generic = array_values(array_intersect((array)($data->generictypes ?? []),
-                array_keys(\core_component::get_plugin_list('mod'))));
-            set_config('generictypes', implode(',', $generic), 'local_modalview');
         } else {
             $hints = $courseid && $modname === '' ? \local_modalview\local\indicators::form_values($data, false) : null;
             $repository->save($courseid, $modname, 0, $data->mv_mode, $options, $hints);
@@ -85,11 +97,11 @@ if ($tab === 'settings') {
         $values['indicator_' . $key] = $sitebase ? (int)\local_modalview\local\indicators::site()[$key]
             : ($rule['indicators'][$key] ?? 'inherit');
     }
-    $values['generictypes'] = array_filter(explode(',', get_config('local_modalview', 'generictypes') ?: ''));
     $form->set_data($values);
 }
 \local_modalview\local\help::prepare();
-$PAGE->requires->css(new moodle_url('/local/modalview/styles/modalview.css'));
+$PAGE->requires->css(new moodle_url('/local/modalview/styles/modalview.css',
+    ['rev' => get_config('local_modalview', 'version')]));
 if (in_array($tab, ['themes', 'settings'], true)) {
     $PAGE->requires->css(new moodle_url('/local/modalview/styles/theme_preview.css',
         ['rev'=>get_config('local_modalview', 'version')]));
@@ -122,9 +134,23 @@ if ($course) {
         get_string('activities'));
 }
 echo $OUTPUT->tabtree($tabs, $tab);
+if ($typeaction !== '') {
+    $confirmurl = new moodle_url($baseurl, ['typeaction' => $typeaction, 'activitytype' => $filtertype,
+        'confirmtype' => 1]);
+    echo $OUTPUT->confirm(get_string('type' . $typeaction . 'confirm', 'local_modalview',
+        get_string('pluginname', $filtertype)), new single_button($confirmurl,
+            get_string('type' . $typeaction, 'local_modalview'), 'post'), $baseurl);
+    echo $OUTPUT->footer();
+    exit;
+}
 if ($modname !== '') {
     echo $OUTPUT->heading(get_string('pluginname', $modname), 3);
     echo $OUTPUT->action_icon($baseurl, new pix_icon('i/return', get_string('back')));
+    echo html_writer::tag('p', get_string('typesupport', 'local_modalview') . ': '
+        . get_string('typesupport_' . \local_modalview\local\activity_types::support($modname), 'local_modalview')
+        . ' · ' . get_string('typeavailability', 'local_modalview') . ': '
+        . get_string('typestatus_' . \local_modalview\local\activity_types::status($modname), 'local_modalview')
+        . ' ' . \local_modalview\local\help::icon('compatibility'));
 }
 if ($themespage) {
     $themespage->render();
@@ -183,17 +209,49 @@ if ($tab === 'activities' && $course) {
     echo html_writer::div(html_writer::table($table), 'table-responsive', ['data-search-bar-results' => '1']);
     echo html_writer::end_div();
 } else if ($modname === '' && !$themespage) {
-    echo $OUTPUT->heading(get_string('types', 'local_modalview'), 3);
+    $PAGE->requires->js_call_amd('local_modalview/type_list', 'init', [[
+        'bootstrap' => \local_modalview\local\compatibility::bootstrap_module(),
+    ]]);
+    echo $OUTPUT->heading(get_string('types', 'local_modalview'), 3, '', 'modalview-activity-types');
     echo html_writer::tag('p', get_string('types_desc', 'local_modalview') . ' '
         . \local_modalview\local\help::icon('compatibility'));
     $table = new html_table();
-    $table->head = [get_string('activitytype', 'local_modalview'), get_string('opening', 'local_modalview'), get_string('profile', 'local_modalview'), get_string('edit')];
+    $table->attributes['class'] = 'generaltable table table-hover local-modalview-types';
+    $table->head = [get_string('activitytype', 'local_modalview'), get_string('opening', 'local_modalview'),
+        get_string('profile', 'local_modalview'), get_string('typesupport', 'local_modalview'),
+        get_string('typeavailability', 'local_modalview'), get_string('actions')];
+    $table->colclasses = ['', '', '', 'local-modalview-type-state-column',
+        'local-modalview-type-state-column', 'local-modalview-type-action-column'];
+    $canchangetypes = has_capability('moodle/site:config', context_system::instance());
     foreach (\core_component::get_plugin_list('mod') as $type => $unused) {
         $rule = $repository->get($courseid, $type);
         $edit = new moodle_url($baseurl, ['modname' => $type]);
-        $table->data[] = [get_string('pluginname', $type), get_string('mode_' . $rule['mode'], 'local_modalview'),
-            s(\local_modalview\local\themes::name($rule['presentation']['profile'] ?? 'inherit', $courseid)),
-            $OUTPUT->action_icon($edit, new pix_icon('t/edit', get_string('edit') . ': ' . get_string('pluginname', $type)))];
+        $status = \local_modalview\local\activity_types::status($type);
+        $support = \local_modalview\local\activity_types::support($type);
+        $actions = $OUTPUT->action_icon($edit, new pix_icon('t/edit', get_string('edit') . ': ' . get_string('pluginname', $type)));
+        if ($canchangetypes) {
+            $action = $status === 'enabled' ? 'disable' : 'enable';
+            $actions .= $OUTPUT->action_icon(new moodle_url($baseurl, ['typeaction' => $action, 'activitytype' => $type]),
+                new pix_icon($action === 'enable' ? 't/show' : 't/hide',
+                    get_string('type' . $action, 'local_modalview') . ': ' . get_string('pluginname', $type)));
+        }
+        $statuslabel = get_string('typestatus_' . $status, 'local_modalview');
+        $statusicon = ['enabled' => 't/unlocked', 'disabled' => 't/locked'][$status];
+        $statuscolour = ['enabled' => 'text-success', 'disabled' => 'text-muted'][$status];
+        $statusdisplay = html_writer::span($OUTPUT->pix_icon($statusicon, '', 'core', ['aria-hidden' => 'true']),
+            'local-modalview-type-status ' . $statuscolour,
+            ['role' => 'img', 'aria-label' => $statuslabel, 'tabindex' => '0', 'data-modalview-type-status' => '']);
+        $supportdisplay = html_writer::span($OUTPUT->pix_icon($support === 'tailored' ? 'i/checkedcircle' : 'i/info',
+            '', 'core', ['aria-hidden' => 'true']),
+            'local-modalview-type-status ' . ($support === 'tailored' ? 'text-info' : 'text-muted'),
+            ['role' => 'img', 'aria-label' => get_string('typesupport_' . $support, 'local_modalview'),
+                'tabindex' => '0', 'data-modalview-type-status' => '']);
+        $profile = $rule['presentation']['profile'] ?? 'inherit';
+        $table->data[] = [get_string('pluginname', $type),
+            get_string($rule['mode'] === 'inherit' ? 'inheritshort' : 'mode_' . $rule['mode'], 'local_modalview'),
+            s($profile === 'inherit' ? get_string('inheritshort', 'local_modalview')
+                : \local_modalview\local\themes::name($profile, $courseid)), $supportdisplay, $statusdisplay,
+            html_writer::div($actions, 'local-modalview-type-actions')];
     }
     echo html_writer::div(html_writer::table($table), 'table-responsive');
 }

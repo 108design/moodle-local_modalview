@@ -67,10 +67,21 @@ final class presentation {
 
     /** Only the explicitly supported activity exceptions; never accept arbitrary CSS/theme options. */
     public static function activity(array $input): array {
-        if (array_diff(array_keys($input), ['initialstate', 'colours'])) {
+        if (array_diff(array_keys($input), ['initialstate', 'colours', 'mediafallback'])) {
             throw new \invalid_parameter_exception('Unknown Modalview activity appearance');
         }
         $result = [];
+        if (array_key_exists('mediafallback', $input) && $input['mediafallback'] !== 'inherit') {
+            $ratio = $input['mediafallback'];
+            if (!is_string($ratio) || !preg_match('/^[1-9][0-9]{0,3}:[1-9][0-9]{0,3}$/D', $ratio)) {
+                throw new \invalid_parameter_exception('Invalid media fallback ratio');
+            }
+            [$width, $height] = array_map('intval', explode(':', $ratio));
+            if ($width / $height < .05 || $width / $height > 20) {
+                throw new \invalid_parameter_exception('Invalid media fallback ratio');
+            }
+            $result['mediafallback'] = $ratio;
+        }
         if (array_key_exists('initialstate', $input) && $input['initialstate'] !== 'inherit') {
             if (!in_array($input['initialstate'], self::VALUES['initialstate'], true)) {
                 throw new \invalid_parameter_exception('Invalid Modalview initial state');
@@ -106,6 +117,9 @@ final class presentation {
         $current = array_replace($current, $layer);
         if (isset($activity['initialstate'])) {
             $current['initialstate'] = $activity['initialstate'];
+        }
+        if (isset($activity['mediafallback'])) {
+            $current['mediafallback'] = $activity['mediafallback'];
         }
         if (isset($activity['colours'])) {
             $current = array_replace($current, $activity['colours'], ['surface' => 'colour']);

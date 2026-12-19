@@ -39,6 +39,18 @@ final class rule extends \moodleform {
         $mform->addHelpButton($prefix . 'profile', 'profile', $c);
         $mform->setDefault($prefix . 'profile', $inherit ? 'inherit' : 'compact');
         if ($prefix === 'local_modalview_') {
+            $mform->addElement('select', $prefix . 'mediafallback', get_string('mediafallback', $c), [
+                'inherit' => get_string('mediafallback_embed', $c), '16:9' => '16:9', '4:3' => '4:3',
+                '1:1' => '1:1', '9:16' => '9:16', 'custom' => get_string('activitycustomcolours', $c),
+            ]);
+            $mform->setDefault($prefix . 'mediafallback', 'inherit');
+            $mform->addHelpButton($prefix . 'mediafallback', 'mediafallback', $c);
+            $mform->addElement('text', $prefix . 'mediafallbackcustom', get_string('mediafallbackcustom', $c),
+                ['size' => 12, 'maxlength' => 9, 'placeholder' => '16:9']);
+            $mform->setType($prefix . 'mediafallbackcustom', PARAM_RAW_TRIMMED);
+            $mform->setDefault($prefix . 'mediafallbackcustom', '16:9');
+            $mform->hideIf($prefix . 'mediafallbackcustom', $prefix . 'mediafallback', 'neq', 'custom');
+            $mform->addHelpButton($prefix . 'mediafallbackcustom', 'mediafallbackcustom', $c);
             $mform->addElement('select', $prefix . 'initialstate', get_string('display_initialstate', $c), [
                 'inherit' => get_string('activityusetheme', $c),
                 'normal' => get_string('initialstate_normal', $c),
@@ -70,6 +82,9 @@ final class rule extends \moodleform {
         }
         if ($prefix === 'local_modalview_') {
             $options['activity'] = ['initialstate' => (string)($data->{$prefix . 'initialstate'} ?? 'inherit')];
+            $fallback = (string)($data->{$prefix . 'mediafallback'} ?? 'inherit');
+            $options['activity']['mediafallback'] = $fallback === 'custom'
+                ? (string)($data->{$prefix . 'mediafallbackcustom'} ?? '') : $fallback;
             $colours = $data->{$prefix . 'colours'} ?? 'inherit';
             if (!in_array($colours, ['inherit', 'custom'], true)) {
                 throw new \invalid_parameter_exception('Invalid Modalview activity colour mode');
@@ -90,6 +105,10 @@ final class rule extends \moodleform {
         }
         if ($prefix === 'local_modalview_') {
             $activity = $rule['presentation']['activity'] ?? [];
+            $ratio = $activity['mediafallback'] ?? 'inherit';
+            $data[$prefix . 'mediafallback'] = in_array($ratio, ['inherit', '16:9', '4:3', '1:1', '9:16'], true)
+                ? $ratio : 'custom';
+            $data[$prefix . 'mediafallbackcustom'] = $ratio === 'inherit' ? '16:9' : $ratio;
             $data[$prefix . 'initialstate'] = $activity['initialstate'] ?? 'inherit';
             $data[$prefix . 'colours'] = isset($activity['colours']) ? 'custom' : 'inherit';
             foreach (['background', 'headerbackground'] as $key) {
@@ -102,6 +121,17 @@ final class rule extends \moodleform {
     /** Report active custom errors at their actual native fields before the activity is persisted. */
     public static function activity_errors(\stdClass $data, string $prefix): array {
         $errors = [];
+        $fallback = $data->{$prefix . 'mediafallback'} ?? 'inherit';
+        if (!in_array($fallback, ['inherit', '16:9', '4:3', '1:1', '9:16', 'custom'], true)) {
+            $errors[$prefix . 'mediafallback'] = get_string('mediafallbackinvalid', 'local_modalview');
+        } else {
+            try {
+                \local_modalview\local\presentation::activity(['mediafallback' => $fallback === 'custom'
+                    ? (string)($data->{$prefix . 'mediafallbackcustom'} ?? '') : $fallback]);
+            } catch (\invalid_parameter_exception $exception) {
+                $errors[$prefix . 'mediafallbackcustom'] = get_string('mediafallbackinvalid', 'local_modalview');
+            }
+        }
         if (!in_array($data->{$prefix . 'initialstate'} ?? 'inherit', ['inherit', 'normal', 'maximised'], true)) {
             $errors[$prefix . 'initialstate'] = get_string('invaliddata', 'error');
         }
@@ -149,18 +179,6 @@ final class rule extends \moodleform {
                 }
                 $mform->addHelpButton($name, $key . 'indicators', 'local_modalview');
             }
-        }
-        if ($this->_customdata['sitebase']) {
-            $mform->addElement('header', 'compatibility', get_string('compatibility', 'local_modalview'));
-            $options = [];
-            foreach (\core_component::get_plugin_list('mod') as $type => $unused) {
-                if (!in_array($type, \local_modalview\local\policy::NATIVE_TYPES, true)) {
-                    $options[$type] = get_string('pluginname', $type);
-                }
-            }
-            $mform->addElement('select', 'generictypes', get_string('generictypes', 'local_modalview'), $options,
-                ['multiple' => 'multiple', 'size' => min(8, max(2, count($options)))]);
-            $mform->addHelpButton('generictypes', 'generictypes', 'local_modalview');
         }
         $this->add_action_buttons(true, get_string('savechanges'));
     }

@@ -87,6 +87,7 @@ final class output {
                     'scormactivity' => $cm->modname === 'scorm',
                     'scormlaunch' => $scormlaunch,
                     'media' => self::$frame['sizing'] === 'media' ? self::$frame['mediaratio'] : '',
+                    'mediafallback' => self::$frame['mediafallback'] ?? '',
                 ]]);
                 return;
             }
@@ -174,7 +175,10 @@ final class output {
         if (!self::$frame) {
             return;
         }
-        $options = themes::validate(self::$frame);
+        $themeoptions = self::$frame;
+        // The per-activity media fallback is runtime metadata, not an authorable theme option.
+        unset($themeoptions['mediafallback']);
+        $options = themes::validate($themeoptions);
         $css = 'body.local-modalview-frame {--local-modalview-padding:' . $options['padding'] . 'px;';
         if ($options['surface'] === 'colour') {
             $css .= '--local-modalview-background:' . $options['background'] . ';'

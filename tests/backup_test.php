@@ -20,7 +20,7 @@ final class backup_test extends \core_backup_backup_restore_base_testcase {
         $activity = $this->getDataGenerator()->create_module('page', ['course' => $course->id]);
         $key = \local_modalview\local\themes::save('', 'Course media', ['initialstate' => 'normal'],
             \local_modalview\local\themes::revision($course->id), $course->id);
-        $exception = ['initialstate' => 'maximised',
+        $exception = ['mediafallback' => '21:9', 'initialstate' => 'maximised',
             'colours' => ['background' => '#202020', 'headerbackground' => '#ffffff']];
         (new repository())->save($course->id, '', $activity->cmid, 'modal',
             ['profile' => $key, 'activity' => $exception]);
@@ -34,6 +34,7 @@ final class backup_test extends \core_backup_backup_restore_base_testcase {
         $effective = \local_modalview\local\policy::resolve(get_fast_modinfo($destination)->get_cm($rule->cmid));
         $this->assertSame('maximised', $effective['presentation']['initialstate']);
         $this->assertSame('#202020', $effective['presentation']['background']);
+        $this->assertSame('21:9', $effective['presentation']['mediafallback']);
     }
 
     public function test_course_theme_is_copied_and_activity_reference_is_remapped(): void {
