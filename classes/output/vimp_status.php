@@ -11,7 +11,6 @@ defined('MOODLE_INTERNAL') || die();
 
 final class vimp_status {
     public static function render(): string {
-        global $OUTPUT;
         $items = [];
         $missing = false;
         foreach (['mod_vimp' => 'vimp_activity', 'tiny_vimp' => 'vimp_embeds'] as $component => $label) {
@@ -31,7 +30,8 @@ final class vimp_status {
             $content .= \html_writer::tag('p', s(get_string('vimp_missing', 'local_modalview')) . ' '
                 . \local_modalview\local\help::icon('compatibility'), ['class' => 'mt-2 mb-0']);
         }
-        return $OUTPUT->notification($content, $missing ? \core\output\notification::NOTIFY_WARNING
-            : \core\output\notification::NOTIFY_INFO, false);
+        // Core notification sanitisation strips the help button. All text here is escaped;
+        // keep the plugin-owned control in Moodle's native, persistent alert presentation.
+        return \html_writer::div($content, 'alert ' . ($missing ? 'alert-warning' : 'alert-info'), ['role' => 'status']);
     }
 }
