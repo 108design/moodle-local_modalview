@@ -1,5 +1,5 @@
 # Generated for the exact normal installation profile.
-* -export-ignore -export-subst
+* text=auto eol=lf -export-ignore -export-subst
 "/.gitattributes" export-ignore -export-subst
 "/.github" export-ignore -export-subst
 "/.github/workflows" export-ignore -export-subst
@@ -87,10 +87,12 @@
 "/classes/local/repository.php" -export-ignore -export-subst
 "/classes/local/scorm.php" -export-ignore -export-subst
 "/classes/local/themes.php" -export-ignore -export-subst
+"/classes/local/vimp_compatibility.php" -export-ignore -export-subst
 "/classes/output" -export-ignore -export-subst
 "/classes/output/search_bar.php" -export-ignore -export-subst
 "/classes/output/theme_preview.php" -export-ignore -export-subst
 "/classes/output/themes_page.php" -export-ignore -export-subst
+"/classes/output/vimp_status.php" -export-ignore -export-subst
 "/classes/privacy" -export-ignore -export-subst
 "/classes/privacy/provider.php" -export-ignore -export-subst
 "/db" -export-ignore -export-subst
@@ -148,4 +150,5 @@
 "/tests/policy_test.php" -export-ignore -export-subst
 "/tests/scorm_test.php" -export-ignore -export-subst
 "/tests/themes_test.php" -export-ignore -export-subst
+"/tests/vimp_compatibility_test.php" -export-ignore -export-subst
 "/version.php" -export-ignore -export-subst

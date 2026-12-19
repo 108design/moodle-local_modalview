@@ -1,5 +1,11 @@
 # Changes
 
+## 1.12.0
+
+- Detect the installed ViMP activity and Tiny embed layout extensions separately.
+- Show adapted integration or general display in global and course settings, with guidance when extensions are missing.
+- Preserve existing availability, opening preferences and themes.
+
 ## 1.11.0
 
 - Include ViMP's existing media display adjustments in the support status. Its site-wide availability remains an independent administrator choice.

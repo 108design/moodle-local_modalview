@@ -13,7 +13,8 @@ defined('MOODLE_INTERNAL') || die();
 final class activity_types_test extends \advanced_testcase {
     public function test_vimp_display_support_does_not_change_its_opt_in(): void {
         $this->resetAfterTest();
-        $this->assertSame('tailored', activity_types::support('vimp'));
+        $support = \local_modalview\local\vimp_compatibility::probe('mod_vimp')['adapted'] ? 'tailored' : 'generic';
+        $this->assertSame($support, activity_types::support('vimp'));
         $this->assertSame('generic', activity_types::support('pdfworkspace'));
         $this->assertSame('disabled', activity_types::status('vimp'));
         set_config('generictypes', 'vimp,assign', 'local_modalview');
@@ -22,7 +23,7 @@ final class activity_types_test extends \advanced_testcase {
         $this->assertSame('enabled', activity_types::status('vimp'));
         set_config('generictypes', 'assign', 'local_modalview');
         $this->assertSame('disabled', activity_types::status('vimp'));
-        $this->assertSame('tailored', activity_types::support('vimp'));
+        $this->assertSame($support, activity_types::support('vimp'));
     }
 
     public function test_changes_preserve_other_types_and_saved_rules(): void {

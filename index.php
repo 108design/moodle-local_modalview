@@ -151,6 +151,9 @@ if ($modname !== '') {
         . ' · ' . get_string('typeavailability', 'local_modalview') . ': '
         . get_string('typestatus_' . \local_modalview\local\activity_types::status($modname), 'local_modalview')
         . ' ' . \local_modalview\local\help::icon('compatibility'));
+    if ($modname === 'vimp') {
+        echo \local_modalview\output\vimp_status::render();
+    }
 }
 if ($themespage) {
     $themespage->render();
@@ -215,6 +218,7 @@ if ($tab === 'activities' && $course) {
     echo $OUTPUT->heading(get_string('types', 'local_modalview'), 3, '', 'modalview-activity-types');
     echo html_writer::tag('p', get_string('types_desc', 'local_modalview') . ' '
         . \local_modalview\local\help::icon('compatibility'));
+    echo \local_modalview\output\vimp_status::render();
     $table = new html_table();
     $table->attributes['class'] = 'generaltable table table-hover local-modalview-types';
     $table->head = [get_string('activitytype', 'local_modalview'), get_string('opening', 'local_modalview'),
@@ -241,10 +245,12 @@ if ($tab === 'activities' && $course) {
         $statusdisplay = html_writer::span($OUTPUT->pix_icon($statusicon, '', 'core', ['aria-hidden' => 'true']),
             'local-modalview-type-status ' . $statuscolour,
             ['role' => 'img', 'aria-label' => $statuslabel, 'tabindex' => '0', 'data-modalview-type-status' => '']);
+        $supportlabel = get_string($type === 'vimp' ? 'vimp_' . ($support === 'tailored' ? 'adapted' : 'general')
+            : 'typesupport_' . $support, 'local_modalview');
         $supportdisplay = html_writer::span($OUTPUT->pix_icon($support === 'tailored' ? 'i/checkedcircle' : 'i/info',
             '', 'core', ['aria-hidden' => 'true']),
             'local-modalview-type-status ' . ($support === 'tailored' ? 'text-info' : 'text-muted'),
-            ['role' => 'img', 'aria-label' => get_string('typesupport_' . $support, 'local_modalview'),
+            ['role' => 'img', 'aria-label' => $supportlabel,
                 'tabindex' => '0', 'data-modalview-type-status' => '']);
         $profile = $rule['presentation']['profile'] ?? 'inherit';
         $table->data[] = [get_string('pluginname', $type),

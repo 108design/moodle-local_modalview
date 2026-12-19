@@ -87,6 +87,8 @@ You can show separate indicators on activity names and links in course text. Tur
 
 You can also open folders and native H5P activities in dialogs. In the activity type list, **Support** describes the display and **Availability** controls whether modals are permitted. Administrators can block any type site-wide, including types adapted by Modalview Focusmode. A course or activity cannot override that block. Opening and theme preferences are retained. Before enabling general display for another type, check the full workflow, especially submissions, timed attempts and external tools.
 
+For ViMP, the global and course lists check the installed activity plugin and Tiny embed plugin separately. **Adapted ViMP integration available** means their matching layout extensions were detected. **General display only** means the player can still use the ordinary modal view when enabled, but automatic sizing may leave extra space or use a fallback aspect ratio. A notice explains when a compatible ViMP plugin is needed. The check leaves existing availability and theme choices in place.
+
 If you use Frontpage, links on published pages and independent Frontpage activities can open in dialogs. The course page itself, its source activity, editors and revision history keep their regular pages.
 
 ## Backup and privacy

@@ -13,7 +13,10 @@ defined('MOODLE_INTERNAL') || die();
 final class activity_types {
     /** Display support is independent of the administrator's availability choice. */
     public static function support(string $type): string {
-        return in_array($type, policy::NATIVE_TYPES, true) || $type === 'vimp' ? 'tailored' : 'generic';
+        if ($type === 'vimp') {
+            return vimp_compatibility::probe('mod_vimp')['adapted'] ? 'tailored' : 'generic';
+        }
+        return in_array($type, policy::NATIVE_TYPES, true) ? 'tailored' : 'generic';
     }
 
     public static function status(string $type): string {
