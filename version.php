@@ -8,7 +8,7 @@
  */
 defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'local_modalview';
-$plugin->version = 2026121907;
+$plugin->version = 2026121908;
 $plugin->requires = 2024100700;
 $plugin->release = '1.12.0';
 $plugin->maturity = MATURITY_STABLE;

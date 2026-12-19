@@ -22,10 +22,12 @@ export const init = async config => {
         panel.hidden = true;
         document.body.classList.remove('local-modalview-help-open');
         document.querySelectorAll('[data-modalview-help-open]').forEach(node => node.setAttribute('aria-expanded', 'false'));
-        if (ownsSpace && release) {
+        // Releasing can synchronously reopen a native drawer and re-enter close().
+        const releaseSpace = ownsSpace && release;
+        ownsSpace = false;
+        if (releaseSpace) {
             publish(DrawerEvents.DRAWER_EXCLUSIVE_RELEASED, {region: 'right'});
         }
-        ownsSpace = false;
         if (focus && opener?.isConnected) {
             opener.focus();
         }
