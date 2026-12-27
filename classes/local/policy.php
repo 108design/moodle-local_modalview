@@ -16,13 +16,22 @@ final class policy {
     public const NATIVE_TYPES = ['page', 'book', 'folder', 'frontpage', 'h5pactivity', 'scorm'];
     /** Appearance immediately above a site/type/course rule, for a read-only inherited preview. */
     public static function inherited_presentation(int $courseid, string $modname): array {
+        return self::inherited_rule($courseid, $modname)['presentation'];
+    }
+
+    /** Saved parent preferences only; never include the rule currently being edited. */
+    public static function inherited_rule(int $courseid, string $modname, bool $activity = false): array {
         $repo = new repository();
-        $layers = ['website' => ['presentation' => json_decode(get_config('local_modalview', 'presentation') ?: '{}', true)]];
+        $layers = ['website' => ['mode' => get_config('local_modalview', 'defaultmode') ?: 'page',
+            'presentation' => json_decode(get_config('local_modalview', 'presentation') ?: '{}', true)]];
         if ($courseid && $modname !== '') {
             $layers['websitetype'] = $repo->get(0, $modname);
             $layers['course'] = $repo->get($courseid, '');
+            if ($activity) {
+                $layers['coursetype'] = $repo->get($courseid, $modname);
+            }
         }
-        return self::cascade($layers, $courseid)['presentation'];
+        return self::cascade($layers, $courseid);
     }
 
     public static function cascade(array $layers, int $courseid = 0): array {

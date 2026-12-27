@@ -13,6 +13,39 @@ use local_modalview\local\presentation;
 use local_modalview\local\repository;
 defined('MOODLE_INTERNAL') || die();
 final class policy_test extends \advanced_testcase {
+    public function test_inherited_opening_identifies_the_parent_and_ignores_the_current_rule(): void {
+        $this->resetAfterTest();
+        set_config('defaultmode', 'page', 'local_modalview');
+        $course = $this->getDataGenerator()->create_course();
+        $repo = new repository();
+        $repo->save(0, 'page', 0, 'modal', ['profile' => 'information']);
+        $repo->save($course->id, '', 0, 'page', ['profile' => 'compact']);
+        $repo->save($course->id, 'page', 0, 'modal', []);
+        // A course default and a website type both inherit directly from the website.
+        foreach ([[$course->id, ''], [0, 'page']] as [$courseid, $type]) {
+            $parent = policy::inherited_rule($courseid, $type);
+            $this->assertSame('page', $parent['mode']);
+            $this->assertSame('website', $parent['source']);
+        }
+        $parent = policy::inherited_rule($course->id, 'page');
+        $this->assertSame('page', $parent['mode']);
+        $this->assertSame('course', $parent['source']);
+        $this->assertSame(policy::inherited_presentation($course->id, 'page'), $parent['presentation']);
+        $parent = policy::inherited_rule($course->id, 'page', true);
+        $this->assertSame('modal', $parent['mode']);
+        $this->assertSame('coursetype', $parent['source']);
+        $repo->save($course->id, 'page', 0, 'inherit', []);
+        $repo->save($course->id, '', 0, 'inherit', []);
+        $parent = policy::inherited_rule($course->id, 'page', true);
+        $this->assertSame('modal', $parent['mode']);
+        $this->assertSame('websitetype', $parent['source']);
+        $this->assertSame('show', $parent['presentation']['description']);
+        $repo->save(0, 'page', 0, 'inherit', []);
+        $parent = policy::inherited_rule($course->id, 'page', true);
+        $this->assertSame('page', $parent['mode']);
+        $this->assertSame('website', $parent['source']);
+    }
+
     public function test_scorm_uses_native_profile_but_respects_popup_setting(): void {
         $this->resetAfterTest();
         $this->setAdminUser();

@@ -15,6 +15,51 @@ require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot . '/local/modalview/lib.php');
 
 final class form_test extends \advanced_testcase {
+    public function test_native_new_and_edit_forms_describe_inherit_independently_of_saved_activity(): void {
+        global $CFG, $PAGE, $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        require_once($CFG->dirroot . '/course/modlib.php');
+        require_once($CFG->dirroot . '/mod/page/mod_form.php');
+        set_config('enabled', 1, 'local_modalview');
+        set_config('defaultmode', 'page', 'local_modalview');
+        $course = $this->getDataGenerator()->create_course();
+        $PAGE->set_course($course);
+        $repo = new \local_modalview\local\repository();
+        $repo->save($course->id, '', 0, 'modal', []);
+        $page = $this->getDataGenerator()->create_module('page', ['course' => $course->id]);
+        $repo->save($course->id, '', $page->cmid, 'page', ['profile' => 'compact']);
+        $before = $DB->get_records('local_modalview_rules');
+        foreach ([false, true] as $existing) {
+            if ($existing) {
+                $record = get_coursemodule_from_id('page', $page->cmid);
+                [$cm, , , $data, $section] = get_moduleinfo_data($record, $course);
+                $sectionnum = $section->section;
+            } else {
+                [, , , , $data] = prepare_new_moduleinfo_data($course, 'page', 0);
+                $cm = null;
+                $sectionnum = 0;
+            }
+            $form = new \mod_page_mod_form($data, $sectionnum, $cm, $course);
+            $native = (fn() => $this->_form)->call($form);
+            $hint = $native->getElement('local_modalview_inheritedmode')->toHtml();
+            $this->assertStringContainsString('In a modal', $hint);
+            $this->assertStringContainsString('course default', $hint);
+            $this->assertSame('local_modalview_inheritedmode_hint',
+                $native->getElement('local_modalview_mode')->getAttribute('aria-describedby'));
+            if ($existing) {
+                $this->assertStringContainsString('As a page', $native->getElement('local_modalview_effective')->toHtml());
+                $this->assertStringContainsString('this activity', $native->getElement('local_modalview_effective')->toHtml());
+            }
+        }
+        $this->assertEquals($before, $DB->get_records('local_modalview_rules'));
+        $form = new \local_modalview\form\rule(null,
+            ['courseid' => $course->id, 'modname' => '', 'sitebase' => false]);
+        $html = $form->render();
+        $this->assertStringContainsString('Inherited opening preference: As a page. Source: website default.', $html);
+        $this->assertLessThan(strpos($html, 'id="id_mv_profile"'), strpos($html, 'id="mv_inheritedmode_hint"'));
+    }
+
     public function test_slim_action_bar_saves_as_a_theme_without_requiring_title_size(): void {
         $this->resetAfterTest();
         $this->setAdminUser();

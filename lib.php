@@ -22,7 +22,9 @@ function local_modalview_coursemodule_standard_elements($formwrapper, $mform): v
     if ($modname === '' || \local_modalview\local\activity_types::status($modname) !== 'enabled') {
         return;
     }
-    \local_modalview\form\rule::add_fields($mform, 'local_modalview_', true, (int)$context->get_course_context()->instanceid);
+    $courseid = (int)$context->get_course_context()->instanceid;
+    $inherited = \local_modalview\local\policy::inherited_rule($courseid, $modname, true);
+    \local_modalview\form\rule::add_fields($mform, 'local_modalview_', true, $courseid, $inherited);
     $PAGE->requires->css(new moodle_url('/local/modalview/styles/colour_picker.css',
         ['rev' => get_config('local_modalview', 'version')]));
     $PAGE->requires->js_call_amd('local_modalview/activity_form', 'init');
@@ -57,7 +59,7 @@ function local_modalview_coursemodule_standard_elements($formwrapper, $mform): v
     }
     // Keep later plugins' shared fields in their existing region, outside this plugin's own section.
     if ($mform->elementExists('modstandardelshdr')) {
-        foreach (['header', 'mode', 'profile', 'mediafallback', 'mediafallbackcustom', 'initialstate', 'colours',
+        foreach (['header', 'mode', 'inheritedmode', 'profile', 'mediafallback', 'mediafallbackcustom', 'initialstate', 'colours',
                 'background', 'headerbackground', 'present', 'effective'] as $suffix) {
             $name = 'local_modalview_' . $suffix;
             $mform->insertElementBefore($mform->removeElement($name, false), 'modstandardelshdr');

@@ -22,7 +22,8 @@ final class rule extends \moodleform {
         return $options;
     }
 
-    public static function add_fields(\MoodleQuickForm $mform, string $prefix, bool $inherit = true, int $courseid = 0): void {
+    public static function add_fields(\MoodleQuickForm $mform, string $prefix, bool $inherit = true, int $courseid = 0,
+            ?array $inherited = null): void {
         $c = 'local_modalview';
         $defaultscope = $prefix === 'mv_';
         $opening = $inherit ? ($defaultscope ? 'scopedefaultopening' : 'opening') : 'defaultopening';
@@ -31,6 +32,16 @@ final class rule extends \moodleform {
         $mform->addElement('select', $prefix . 'mode', get_string($opening, $c), self::modes($inherit));
         $mform->addHelpButton($prefix . 'mode', $opening, $c);
         $mform->setDefault($prefix . 'mode', $inherit ? 'inherit' : 'page');
+        if ($inherit && $inherited !== null) {
+            $hintid = $prefix . 'inheritedmode_hint';
+            $hint = get_string('inheritedopening', $c, (object)[
+                'mode' => get_string('mode_' . $inherited['mode'], $c),
+                'source' => get_string('source_' . $inherited['source'], $c),
+            ]);
+            $mform->addElement('static', $prefix . 'inheritedmode', '',
+                \html_writer::span($hint, 'small', ['id' => $hintid]));
+            $mform->getElement($prefix . 'mode')->updateAttributes(['aria-describedby' => $hintid]);
+        }
         if ($defaultscope) {
             $mform->addElement('header', $prefix . 'appearanceheader', get_string('help_appearance', $c));
         }
@@ -161,7 +172,10 @@ final class rule extends \moodleform {
             $mform->addElement('advcheckbox', 'enabled', get_string('enabled', 'local_modalview'));
             $mform->addHelpButton('enabled', 'enabled', 'local_modalview');
         }
-        self::add_fields($mform, 'mv_', !$this->_customdata['sitebase'], (int)$this->_customdata['courseid']);
+        $courseid = (int)$this->_customdata['courseid'];
+        $inherited = $this->_customdata['sitebase'] ? null
+            : \local_modalview\local\policy::inherited_rule($courseid, $this->_customdata['modname']);
+        self::add_fields($mform, 'mv_', !$this->_customdata['sitebase'], $courseid, $inherited);
         if ($this->_customdata['sitebase'] || ($this->_customdata['courseid'] && $this->_customdata['modname'] === '')) {
             $mform->addElement('header', 'indicatorheader', get_string('indicatorregion', 'local_modalview'));
             foreach (\local_modalview\local\indicators::KEYS as $key) {

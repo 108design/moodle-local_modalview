@@ -1,5 +1,10 @@
 # Changes
 
+## 1.12.2
+
+- Show the inherited opening preference and its source below the opening choice in course, activity type and native activity forms, including new activities.
+- Explain the difference between inherited parent preferences and the saved effective activity setting.
+
 ## 1.12.1
 
 - Show Modalview Focusmode settings in new and existing activity forms only when the activity type is enabled site-wide.
