@@ -146,6 +146,7 @@ final class form_test extends \advanced_testcase {
     public function test_region_reordering_retains_distinct_native_elements(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
+        set_config('generictypes', 'choice', 'local_modalview');
         $course = $this->getDataGenerator()->create_course();
         $module = $this->getDataGenerator()->create_module('choice', ['course' => $course->id]);
         $record = get_coursemodule_from_id('choice', $module->cmid);
@@ -157,6 +158,9 @@ final class form_test extends \advanced_testcase {
             }
             public function get_coursemodule(): \stdClass {
                 return $this->cm;
+            }
+            public function get_current(): \stdClass {
+                return (object)['modulename' => 'choice'];
             }
         };
         $form = new \MoodleQuickForm('modalview_test', 'post', '');
@@ -173,5 +177,63 @@ final class form_test extends \advanced_testcase {
         $this->assertSame('static', $form->getElement('local_modalview_effective')->getType());
         $this->assertNotSame($form->getElement('local_modalview_mode'), $form->getElement('local_modalview_profile'));
         $this->assertSame('text', $form->getElement('otherplugin')->getType());
+    }
+
+    public function test_activity_region_follows_type_availability_in_native_new_and_edit_forms(): void {
+        global $CFG, $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        require_once($CFG->dirroot . '/course/modlib.php');
+        $course = $this->getDataGenerator()->create_course();
+        $PAGE->set_course($course);
+        // Page is an overridable preference; even the main switch must not hide an enabled type's form.
+        set_config('enabled', 0, 'local_modalview');
+        set_config('defaultmode', 'page', 'local_modalview');
+        foreach (['page', 'choice'] as $type) {
+            require_once($CFG->dirroot . '/mod/' . $type . '/mod_form.php');
+            $module = $this->getDataGenerator()->create_module($type, ['course' => $course->id]);
+            $record = get_coursemodule_from_id($type, $module->cmid);
+            $classname = 'mod_' . $type . '_mod_form';
+            foreach ([false, true] as $enabled) {
+                set_config('blockedtypes', $type === 'page' && !$enabled ? 'page' : '', 'local_modalview');
+                set_config('generictypes', $type === 'choice' && $enabled ? 'choice' : '', 'local_modalview');
+                foreach ([false, true] as $existing) {
+                    if ($existing) {
+                        [$cm, , , $data, $section] = get_moduleinfo_data($record, $course);
+                        $sectionnum = $section->section;
+                    } else {
+                        [, , , $cm, $data] = prepare_new_moduleinfo_data($course, $type, 0);
+                        $cm = null;
+                        $sectionnum = 0;
+                    }
+                    $form = new $classname($data, $sectionnum, $cm, $course);
+                    // Inspect the native definition; real browser cases cover rendering and submission.
+                    $quickform = (fn() => $this->_form)->call($form);
+                    foreach (['local_modalview_header', 'local_modalview_present',
+                            'local_modalview_mode', 'local_modalview_profile'] as $name) {
+                        $this->assertSame($enabled, $quickform->elementExists($name),
+                            $type . ' enabled=' . (int)$enabled . ' existing=' . (int)$existing . ': ' . $name);
+                    }
+                }
+            }
+        }
+    }
+
+    public function test_absent_activity_region_marker_preserves_saved_preferences(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $module = $this->getDataGenerator()->create_module('choice', ['course' => $course->id]);
+        $repository = new \local_modalview\local\repository();
+        $repository->save($course->id, '', $module->cmid, 'modal', [
+            'profile' => 'compact', 'activity' => ['initialstate' => 'maximised',
+                'colours' => ['background' => '#123456', 'headerbackground' => '#abcdef']],
+        ]);
+        $before = $repository->get($course->id, '', $module->cmid);
+        set_config('generictypes', '', 'local_modalview');
+        $data = (object)['coursemodule' => $module->cmid, 'local_modalview_mode' => 'inherit'];
+        $this->assertSame([], local_modalview_coursemodule_validation(null, $data));
+        $this->assertSame($data, local_modalview_coursemodule_edit_post_actions($data, $course));
+        $this->assertSame($before, $repository->get($course->id, '', $module->cmid));
     }
 }

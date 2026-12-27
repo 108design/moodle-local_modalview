@@ -17,6 +17,11 @@ function local_modalview_coursemodule_standard_elements($formwrapper, $mform): v
             || !has_capability('moodle/course:manageactivities', $context)) {
         return;
     }
+    // Native form data identifies the type before a new activity has a course-module record.
+    $modname = (string)($formwrapper->get_current()->modulename ?? '');
+    if ($modname === '' || \local_modalview\local\activity_types::status($modname) !== 'enabled') {
+        return;
+    }
     \local_modalview\form\rule::add_fields($mform, 'local_modalview_', true, (int)$context->get_course_context()->instanceid);
     $PAGE->requires->css(new moodle_url('/local/modalview/styles/colour_picker.css',
         ['rev' => get_config('local_modalview', 'version')]));

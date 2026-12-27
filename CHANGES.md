@@ -1,5 +1,10 @@
 # Changes
 
+## 1.12.1
+
+- Show Modalview Focusmode settings in new and existing activity forms only when the activity type is enabled site-wide.
+- Retain saved opening and appearance preferences while the type is blocked.
+
 ## 1.12.0
 
 - Detect the installed ViMP activity and Tiny embed layout extensions separately.
