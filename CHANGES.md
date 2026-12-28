@@ -1,5 +1,11 @@
 # Changes
 
+## 1.13.0
+
+- Keep H5P Course Presentation, Interactive Book and loading content stable when a video theme is selected. Videos within these content types no longer resize the whole modal.
+- Fit standalone H5P Interactive Video after its media dimensions are available, within the theme's width and height limits.
+- Ignore rounding noise and use a stable display if repeated size changes would make the modal flicker.
+
 ## 1.12.2
 
 - Show the inherited opening preference and its source below the opening choice in course, activity type and native activity forms, including new activities.

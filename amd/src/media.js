@@ -16,9 +16,48 @@ export const fit = (ratio, maxWidth, maxHeight, extraWidth = 0, extraHeight = 0)
     return {width: Math.min(maxWidth, width + extraWidth), height: Math.min(maxHeight, width / ratio + extraHeight)};
 };
 
+/** Only the standalone H5P library may opt in; a video inside a book is not the main content. */
+export const h5pContent = doc => {
+    const roots = [...doc.querySelectorAll('.h5p-content[data-content-id]')]
+        .filter(root => !root.parentElement?.closest('.h5p-content'));
+    if (roots.length !== 1) { return {kind: 'pending'}; }
+    const root = roots[0];
+    const library = doc.defaultView?.H5PIntegration?.contents?.['cid-' + root.dataset.contentId]?.library;
+    if (typeof library !== 'string') { return {kind: 'pending'}; }
+    if (library.split(' ')[0] !== 'H5P.InteractiveVideo') { return {kind: 'container'}; }
+    const surface = root.querySelector('.h5p-interactive-video .h5p-video');
+    if (!surface || surface.getBoundingClientRect().height <= 0) { return {kind: 'pending'}; }
+    const video = surface.matches('video') ? surface : surface.querySelector('video');
+    if (video && !(video.videoWidth > 0 && video.videoHeight > 0)) { return {kind: 'pending'}; }
+    return {kind: 'video', surface, video};
+};
+
+/** Ignore rounding noise and fail to a stable viewport if repeated changes form a feedback loop. */
+export const geometryGate = (send, now = () => performance.now()) => {
+    let previous;
+    let history = [];
+    let locked = false;
+    const equal = (a, b) => a && a.mode === b.mode && Math.abs(a.ratio - b.ratio) < .001
+        && Math.abs(a.extraWidth - b.extraWidth) <= 1 && Math.abs(a.extraHeight - b.extraHeight) <= 1;
+    return next => {
+        if (locked || equal(previous, next)) { return; }
+        const time = now();
+        history = history.filter(entry => time - entry.time < 2000);
+        // A-B-A geometry or a sustained burst must not continuously resize the dialog.
+        if (next.mode !== 'stable' && (history.length >= 5
+                || history.length >= 2 && equal(history[history.length - 2].metrics, next))) {
+            locked = true;
+            next = {...next, mode: 'stable', extraWidth: 0, extraHeight: 0};
+        }
+        previous = next;
+        history.push({time, metrics: next});
+        send('media', next);
+    };
+};
+
 export const bindDialog = (element, options) => {
     if (options.sizing !== 'media') { return null; }
-    let metrics = {ratio: ratioValue(options.mediafallback || options.mediaratio),
+    let metrics = {mode: 'stable', ratio: ratioValue(options.mediafallback || options.mediaratio),
         extraWidth: options.padding * 2, extraHeight: options.padding * 2};
     let pending = false;
     let stopped = false;
@@ -38,8 +77,9 @@ export const bindDialog = (element, options) => {
         const extraWidth = metrics.extraWidth + parseFloat(border.borderLeftWidth) + parseFloat(border.borderRightWidth);
         const extraHeight = metrics.extraHeight + parseFloat(border.borderTopWidth) + parseFloat(border.borderBottomWidth)
             + (getComputedStyle(header).position === 'absolute' ? 0 : header.getBoundingClientRect().height);
-        const size = fit(options.mediaratio === 'auto' ? metrics.ratio : ratioValue(options.mediaratio),
-            limit('width'), limit('height'), extraWidth, extraHeight);
+        const size = metrics.mode === 'stable' ? {width: limit('width'), height: limit('height')}
+            : fit(options.mediaratio === 'auto' ? metrics.ratio : ratioValue(options.mediaratio),
+                limit('width'), limit('height'), extraWidth, extraHeight);
         element.style.setProperty('--local-modalview-media-width', `${size.width.toFixed(2)}px`);
         element.style.setProperty('--local-modalview-media-height', `${size.height.toFixed(2)}px`);
     };
@@ -52,7 +92,7 @@ export const bindDialog = (element, options) => {
         update: next => {
             if (Number.isFinite(next.ratio) && next.ratio >= .05 && next.ratio <= 20
                     && ['extraWidth', 'extraHeight'].every(key => Number.isFinite(next[key]) && next[key] >= 0 && next[key] <= 100000)) {
-                metrics = next;
+                metrics = {...next, mode: next.mode === 'stable' ? 'stable' : 'media'};
                 schedule();
             }
         },
@@ -63,9 +103,26 @@ export const bindDialog = (element, options) => {
 /** Read one player, including native H5P's same-origin nested frames; never inspect a foreign document. */
 export const watchFrame = (choice, send, fallback = '') => {
     let target;
-    let previous = '';
     let queued = false;
     let stopped = false;
+    let settle;
+    let candidate;
+    const publish = geometryGate(send);
+    const stable = () => {
+        clearTimeout(settle);
+        candidate = null;
+        target?.classList.remove('local-modalview-media-target');
+        target = null;
+        publish({mode: 'stable', ratio: ratioValue(fallback || '16:9'), extraWidth: 0, extraHeight: 0});
+    };
+    const commit = metrics => {
+        if (candidate && Math.abs(candidate.ratio - metrics.ratio) < .001
+                && Math.abs(candidate.extraWidth - metrics.extraWidth) <= 1
+                && Math.abs(candidate.extraHeight - metrics.extraHeight) <= 1) { return; }
+        candidate = metrics;
+        clearTimeout(settle);
+        settle = setTimeout(() => { if (!stopped) { publish(metrics); } }, 180);
+    };
     const documents = new Map();
     const frames = new Set();
     const nativeDocument = frame => {
@@ -93,12 +150,13 @@ export const watchFrame = (choice, send, fallback = '') => {
     const measure = () => {
         queued = false;
         if (stopped) { return; }
-        const videos = [...document.querySelectorAll('video')];
+        const videos = [...document.querySelectorAll('video')].filter(video => video.getBoundingClientRect().width > 0);
         const embeds = [...document.querySelectorAll('iframe')]
             .filter(frame => frame.getBoundingClientRect().width > 0);
-        let media = videos.length === 1 ? videos[0] : videos.length === 0 && embeds.length === 1 ? embeds[0] : null;
-        if (!media) { return; }
-        const h5p = media.matches('iframe.h5p-player, iframe.h5p-iframe');
+        const inline = document.querySelector('.h5p-content[data-content-id]');
+        let media = inline || (videos.length + embeds.length === 1 ? videos[0] || embeds[0] : null);
+        if (!media) { stable(); return; }
+        const h5p = !!inline || media.matches('iframe.h5p-player, iframe.h5p-iframe');
         const vimp = inspectVimp(media, nativeDocument, fallback);
         if (vimp?.unavailable) {
             target?.classList.remove('local-modalview-media-target');
@@ -106,11 +164,7 @@ export const watchFrame = (choice, send, fallback = '') => {
             const outside = Math.max(0, document.body.getBoundingClientRect().height - media.getBoundingClientRect().height);
             Object.assign(media.style, {width: '100%', height: Math.max(100, innerHeight - outside) + 'px'});
             media.setAttribute('scrolling', 'auto');
-            const identity = 'vimp-unavailable';
-            if (previous !== identity) {
-                previous = identity;
-                send('media', {ratio: ratioValue(fallback || '16:9'), extraWidth: 0, extraHeight: 100000});
-            }
+            stable();
             return;
         }
         let nativeExtras;
@@ -125,8 +179,8 @@ export const watchFrame = (choice, send, fallback = '') => {
                     height: Math.max(0, content.getBoundingClientRect().height - child.getBoundingClientRect().height),
                 };
             };
-            nativeExtras = extras(document, media);
-            let doc = nativeDocument(media);
+            nativeExtras = inline ? {width: 0, height: 0} : extras(document, media);
+            let doc = inline ? document : nativeDocument(media);
             const nested = doc?.querySelector('iframe.h5p-iframe');
             if (nested) {
                 const extra = extras(doc, nested);
@@ -134,15 +188,13 @@ export const watchFrame = (choice, send, fallback = '') => {
                 nativeExtras.height += extra.height;
                 doc = nativeDocument(nested);
             }
-            const players = doc ? [...doc.querySelectorAll('video')] : [];
-            const player = players.length === 1 ? players[0] : doc?.querySelector('.h5p-interactive-video .h5p-video')
-                || doc?.querySelector('.h5p-content');
-            // Metadata and H5P's resize messages arrive separately. Never treat a stale iframe height as chrome.
-            if (!player || player.getBoundingClientRect().height <= 0) { return; }
-            const extra = extras(doc, player);
+            const content = doc ? h5pContent(doc) : {kind: 'pending'};
+            // Loading, container libraries and unknown H5P content keep the theme's bounded viewport.
+            if (content.kind !== 'video') { stable(); return; }
+            const extra = extras(doc, content.surface);
             nativeExtras.width += extra.width;
             nativeExtras.height += extra.height;
-            media = player;
+            media = content.video || content.surface;
         }
         const next = vimp?.target || media.closest('.video-js') || media;
         if (target !== next || h5p) {
@@ -156,17 +208,14 @@ export const watchFrame = (choice, send, fallback = '') => {
             ratio = media.videoWidth / media.videoHeight;
         }
         ratio = Math.min(20, Math.max(.05, ratio));
-        if (choice === 'auto' && h5p && !media.videoWidth) {
-            const rect = media.getBoundingClientRect();
-            if (rect.height > 0) { ratio = Math.min(20, Math.max(.05, rect.width / rect.height)); }
-        }
+        // Never derive an intrinsic ratio from an iframe/container already sized by this dialog.
+        if (media.tagName === 'VIDEO' && !(media.videoWidth > 0 && media.videoHeight > 0)) { stable(); return; }
         target?.style.setProperty('--local-modalview-media-ratio', String(ratio));
         const bounds = next.getBoundingClientRect();
-        const round = value => Math.round(Math.max(0, value) * 100) / 100;
-        const metrics = {ratio, extraWidth: round(nativeExtras?.width ?? document.documentElement.clientWidth - bounds.width),
+        const round = value => Math.round(Math.max(0, value));
+        const metrics = {mode: 'media', ratio, extraWidth: round(nativeExtras?.width ?? document.documentElement.clientWidth - bounds.width),
             extraHeight: round(nativeExtras?.height ?? document.body.getBoundingClientRect().height - bounds.height)};
-        const identity = JSON.stringify(metrics);
-        if (identity !== previous) { previous = identity; send('media', metrics); }
+        commit(metrics);
     };
     const schedule = () => { if (!queued && !stopped) { queued = true; requestAnimationFrame(measure); } };
     const frameObserver = new ResizeObserver(schedule);
@@ -185,6 +234,7 @@ export const watchFrame = (choice, send, fallback = '') => {
     document.fonts?.ready.then(schedule);
     window.addEventListener('pagehide', () => {
         stopped = true;
+        clearTimeout(settle);
         frameObserver.disconnect();
         frames.forEach(frame => frame.removeEventListener('load', schedule));
         frames.clear();
