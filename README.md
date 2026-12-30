@@ -6,16 +6,16 @@
 
 Open a Moodle activity over the course page. A learner can check a short list, turn a page in a book or work through a SCORM lesson, then close the dialog and pick up where they left off in the course.
 
-**Modalview Focusmode** keeps the course visible around the dialog. Choose **Expand** for **Focusmode**. The same dialog fills the browser window and the activity stays open. **Reduce** brings the course back into view.
+**Modalview Focusmode** keeps the course visible around the dialog. Choose **Expand** to switch to focus mode. The same dialog fills the browser window and the activity stays open. **Reduce** brings the course back into view.
 
 ## Screenshots
 
 <details>
-<summary>Compare the dialog and Focusmode, then explore activities, themes and settings</summary>
+<summary>Compare the dialog and focus mode, then explore activities, themes and settings</summary>
 
 The first two images show the same slide in the German iSpring course *Cybersecurity – Jährlicher Auffrischungskurs*. Select any image to see it at full size.
 
-| Dialog · In the course | Focusmode · Maximised |
+| Dialog · In the course | Focus mode · Maximised |
 | --- | --- |
 | [![The Cybersecurity lesson opens over the dimmed course page with room around the dialog](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/scorm-modal.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/scorm-modal.jpg) | [![The same slide fills more of the window, with a dark background matching the iSpring player](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/scorm-focusmode.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/scorm-focusmode.jpg) |
 
@@ -27,7 +27,7 @@ The first two images show the same slide in the German iSpring course *Cybersecu
 | --- | --- |
 | [![Course themes list with separate Video and SCORM templates and actions to preview or duplicate each one](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/themes.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/themes.jpg) | [![The colour picker shows the player background colour next to the theme layout preview](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/colours.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/colours.jpg) |
 
-| SCORM · Hide or keep package controls | Activity · Start in Focusmode |
+| SCORM · Hide or keep package controls | Activity · Start in focus mode |
 | --- | --- |
 | [![Direct entry with the Moodle SCORM header, contents and navigation hidden](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/scorm-settings.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/scorm-settings.jpg) | [![The activity uses In a modal with Opening size set to Maximised](https://raw.githubusercontent.com/108design/moodle-local_modalview/main/docs/screenshots/opening-size.jpg)](https://github.com/108design/moodle-local_modalview/blob/main/docs/screenshots/opening-size.jpg) |
 
@@ -40,26 +40,35 @@ The first two images show the same slide in the German iSpring course *Cybersecu
 3. Edit a Page or Book. Under **Modalview Focusmode opening behaviour**, set **Open** to **In a modal** and choose a **Modal theme**. Save your changes.
 4. Open the activity from the course as a learner. Try **Expand**, **Reduce** and **Close activity**.
 
-To start directly in Focusmode, keep **In a modal** and set **Opening size** to **Maximised**. Choose **Not maximised** for the smaller dialog. **As a page** opens the regular Moodle page and bypasses the dialog.
+To start directly in focus mode, keep **In a modal** and set **Opening size** to **Maximised**. Choose **Not maximised** for the smaller dialog. **As a page** opens the regular Moodle page and bypasses the dialog.
 
 ## Match the layout to the activity
 
 In the course, open **Modalview Focusmode → Themes**. Preview a template or duplicate it to make a course theme. **Show layout** gives you a sketch of the frame, title bar, controls and content as you edit.
 
 - **Compact** fits a short Page to its content. **Reading view** gives a Book more room for chapters and navigation.
-- **Video** fits the dialog to a media player. Set an aspect ratio if the player cannot report its dimensions.
+- **Video** automatically detects a single main video and fits the dialog to its aspect ratio.
 - **SCORM – package only** opens the package directly and leaves navigation to the package. Check that learners can reach every part of the lesson with its own controls.
 
 Administrators can share site themes. Editors with **Manage course modal themes** can make independent course copies. Editing a shared theme changes every activity that uses it. You can override colours and opening size for a single activity.
 
-## Start a SCORM lesson in Focusmode
+## Automatic video detection and sizing
+
+Choose **Video** as the **Modal theme** for a Page with a single video. Once the browser loads the video metadata, Modalview reads the original width and height. A portrait recording opens in a tall dialog and a widescreen recording in a wide one, both within the theme’s maximum width and height. If several videos or players are visible, the dialog keeps a stable size.
+
+To use the same behaviour in a custom theme, choose **Fit media aspect ratio** under **Sizing behaviour** and leave **Media aspect ratio** set to **Automatic**.
+
+- **Embedded players.** If the player cannot report its dimensions, set **Media fallback ratio** on the activity. This takes precedence over a ratio supplied by a compatible embed. If neither supplies a ratio, Modalview uses 16:9.
+- **H5P.** A standalone Interactive Video can determine the dialog size. Course Presentation and Interactive Book keep a stable size when a slide or chapter contains a video.
+
+## Start a SCORM lesson in focus mode
 
 1. Set the SCORM activity to display in the current window. Packages configured for a new window follow Moodle’s regular launch process.
 2. Duplicate **SCORM – package only**. In the screenshots the course copy is called *Focus mode*. Under **SCORM in a modal**, keep **Open the package directly** and set **Moodle SCORM header**, **Moodle SCORM contents** and **Moodle SCORM navigation** to **Hide**.
 3. Choose **Slim action bar** so the dialog controls sit above the player. In **Colours**, choose **Custom colours**. Match the content and title bar backgrounds to the player. This example uses `#201F24` for both.
 4. Save the theme. In the activity, open **Modalview Focusmode opening behaviour**. Set **Open** to **In a modal**, select your copy under **Modal theme** and set **Opening size** to **Maximised**. Save the activity.
 
-Learners now go straight from the course to the maximised package. **Close activity** takes them back to the course. To offer the smaller dialog first, choose **Not maximised**. Learners can then switch to Focusmode with **Expand**, as shown in the first two screenshots.
+Learners now go straight from the course to the maximised package. **Close activity** takes them back to the course. To offer the smaller dialog first, choose **Not maximised**. Learners can then switch to focus mode with **Expand**, as shown in the first two screenshots.
 
 If learners need Moodle’s contents tree to move between learning objects, choose **Use activity settings** for **Moodle SCORM contents**. You can set the header and the previous and next controls independently.
 
@@ -85,7 +94,13 @@ Choose **Inherit** to follow the next setting. A new installation starts with di
 
 You can show separate indicators on activity names and links in course text. Turning off an icon keeps the screen reader announcement. Optional previous and next links follow Moodle’s activity navigation.
 
-You can also open folders and native H5P activities in dialogs. In the activity type list, **Support** describes the display and **Availability** controls whether modals are permitted. Administrators can block any type site-wide, including types adapted by Modalview Focusmode. A course or activity cannot override that block. Opening and theme preferences are retained. Before enabling general display for another type, check the full workflow, especially submissions, timed attempts and external tools.
+## Content adapters and additional activity types
+
+Modalview adapts the layout for Page, Book, Folder, Moodle’s native H5P activity, SCORM and independent Frontpage activities. Administrators can also enable dialogs for other installed activity types. Types marked **General display** use the activity’s own embedded view. Test the full workflow, especially submissions, timed attempts and external tools.
+
+In the activity type list, **Support** describes how each type is displayed. **Availability** controls whether it can open in a dialog. Administrators can block any type site-wide. A course or activity cannot override that block. Opening and theme preferences are retained.
+
+Modalview’s built-in adapters tell the dialog how much space a player needs. The [SCORM adapter](amd/src/scorm.js) measures supported players including their controls. The [ViMP adapter](amd/src/vimp_media.js) reads the aspect ratio from a compatible player wrapper. Developers can use the same [internal sizing interface](amd/src/media.js) to add support for another player in Modalview’s code. Version 1.13.0 has no public API for other plugins to register adapters.
 
 For ViMP, the global and course lists check the installed activity plugin and Tiny embed plugin separately. **Adapted ViMP integration available** means their matching layout extensions were detected. **General display only** means the player can still use the ordinary modal view when enabled, but automatic sizing may leave extra space or use a fallback aspect ratio. A notice explains when a compatible ViMP plugin is needed. The check leaves existing availability and theme choices in place.
 
