@@ -100,11 +100,54 @@ Modalview adapts the layout for Page, Book, Folder, Moodle’s native H5P activi
 
 In the activity type list, **Support** describes how each type is displayed. **Availability** controls whether it can open in a dialog. Administrators can block any type site-wide. A course or activity cannot override that block. Opening and theme preferences are retained.
 
-Modalview’s built-in adapters tell the dialog how much space a player needs. The [SCORM adapter](amd/src/scorm.js) measures supported players including their controls. The [ViMP adapter](amd/src/vimp_media.js) reads the aspect ratio from a compatible player wrapper. Developers can use the same [internal sizing interface](amd/src/media.js) to add support for another player in Modalview’s code. Version 1.13.0 has no public API for other plugins to register adapters.
+Modalview’s built-in adapters tell the dialog how much space a player needs. The [SCORM adapter](amd/src/scorm.js) measures supported players including their controls. The [ViMP adapter](amd/src/vimp_media.js) reads the aspect ratio from a compatible player wrapper. Other Moodle plugins can register a player through the [public player adapter API](#player-adapter-api-v1).
 
 For ViMP, the global and course lists check the installed activity plugin and Tiny embed plugin separately. **Adapted ViMP integration available** means their matching layout extensions were detected. **General display only** means the player can still use the ordinary modal view when enabled, but automatic sizing may leave extra space or use a fallback aspect ratio. A notice explains when a compatible ViMP plugin is needed. The check leaves existing availability and theme choices in place.
 
 If you use Frontpage, links on published pages and independent Frontpage activities can open in dialogs. The course page itself, its source activity, editors and revision history keep their regular pages.
+
+## Player adapter API v1
+
+From Modalview Focusmode 1.14.0, your Moodle plugin can tell the dialog how to size its own player. Choose **Video** or a theme with **Fit media aspect ratio**. The site must allow dialogs for the activity type. Register the player from your plugin’s JavaScript in the Moodle activity document, after mounting its visible surface. For an external player, register the iframe or its wrapper in that document.
+
+### Which Moodle plugin contains the adapter?
+
+The API works with JavaScript loaded by an existing Moodle plugin. A player activity such as `mod_myvideo` can include the adapter in its own AMD module. An editor plugin can supply an integration for embeds it creates. Load that integration in the Moodle document containing the player wrapper.
+
+A separate local plugin is useful when adding support for a player provided by an existing activity or external service. For example, `local_myplayeradapter` can use a Moodle output hook to load its JavaScript on selected activity pages. The external service itself does not need to be a Moodle plugin. For a cross-origin player, register the iframe or its wrapper in the Moodle activity document.
+
+The [complete local plugin example](https://github.com/108design/moodle-local_modalview/blob/main/docs/examples/local_modalviewexample/README.md) includes an output hook, the JavaScript source and built AMD files, English and German language files, a privacy provider and installation instructions. It adapts a marked iframe wrapper in a native Page activity and demonstrates source changes. The example is licensed separately under GPL v3 or later so developers can copy and adapt it. Modalview retains its existing licence.
+
+### Register and update a player
+
+If the integration is optional, load your adapter module only when Modalview is installed and its build is at least `2026123000`. If your plugin requires this API, declare `$plugin->dependencies['local_modalview'] = 2026123000;` in its `version.php`.
+
+```js
+import {register} from 'local_modalview/player_adapter';
+
+export const mount = (element, player) => {
+    const handle = register({
+        version: 1,
+        element,
+        width: 1920,
+        height: 1080,
+        onResize: ({width, height}) => player.resize(width, height),
+    });
+    return {
+        sourceChanged: (width, height) => handle?.update({width, height}),
+        destroy: () => handle?.unregister(),
+    };
+};
+```
+
+Replace the example dimensions with the intrinsic size of your player, including any controls that take up space. Use the resize callback to lay out your content inside the surface. Feeding its displayed size back into `update` can cause repeated resizing.
+
+- **Register.** The module exports `VERSION` (currently `1`) and `register(options)`. Pass one mounted HTML element and either positive numeric `width` and `height` or a numeric `aspectRatio` (width divided by height, from 0.05 to 20). Registration returns a handle or `null` for invalid input, an unsupported version, a duplicate element or a page outside a media dialog. A handle confirms registration. The dialog chooses which surface to size.
+- **Update.** Call `handle.update({aspectRatio: 9 / 16})` or pass new intrinsic dimensions when the source changes. Invalid updates and expired handles return `false`. A fixed theme ratio takes precedence. Automatic sizing uses the adapter ratio before the activity fallback.
+- **Resize.** The optional `onResize({width, height})` callback receives the active surface’s size in CSS pixels. A failed callback is disabled for that registration.
+- **Remove.** Call `handle.unregister()` before replacing a player. It is safe to call again. Modalview also removes registrations when it detects a detached element or the activity page closes.
+
+Use one visible player surface. Multiple competing surfaces keep a stable dialog size. Native video, H5P, supported ViMP players and SCORM retain their own handling. Modalview controls the size limits, navigation and close behaviour. The API only exchanges display information. See [section 6b of the licence](LICENSE.md#6b-independent-extensions-and-adapters) for the terms for independently developed adapters.
 
 ## Backup and privacy
 

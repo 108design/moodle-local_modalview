@@ -49,6 +49,9 @@ final class output {
                     $PAGE->set_show_navigation_footer(false);
                 }
                 $PAGE->add_body_class('local-modalview-frame');
+                if ($cm->modname === 'scorm') {
+                    $PAGE->add_body_class('local-modalview-scorm-activity');
+                }
                 $scormplayer = $cm->modname === 'scorm'
                     && $PAGE->url->get_path() === (new \moodle_url('/mod/scorm/player.php'))->get_path();
                 if ($scormplayer) {

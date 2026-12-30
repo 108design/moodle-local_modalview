@@ -101,18 +101,24 @@ export const bindDialog = (element, options) => {
 };
 
 /** Read one player, including native H5P's same-origin nested frames; never inspect a foreign document. */
-export const watchFrame = (choice, send, fallback = '') => {
+export const watchFrame = (choice, send, fallback = '', connectPlayers = null) => {
     let target;
     let queued = false;
     let stopped = false;
     let settle;
     let candidate;
-    const publish = geometryGate(send);
+    let publish = geometryGate(send);
+    let adapter;
+    let adapterRevision;
+    const releaseTarget = () => {
+        target?.classList.remove('local-modalview-media-target');
+        target?.style.removeProperty('--local-modalview-media-ratio');
+        target = null;
+    };
     const stable = () => {
         clearTimeout(settle);
         candidate = null;
-        target?.classList.remove('local-modalview-media-target');
-        target = null;
+        releaseTarget();
         publish({mode: 'stable', ratio: ratioValue(fallback || '16:9'), extraWidth: 0, extraHeight: 0});
     };
     const commit = metrics => {
@@ -155,12 +161,24 @@ export const watchFrame = (choice, send, fallback = '') => {
             .filter(frame => frame.getBoundingClientRect().width > 0);
         const inline = document.querySelector('.h5p-content[data-content-id]');
         let media = inline || (videos.length + embeds.length === 1 ? videos[0] || embeds[0] : null);
-        if (!media) { stable(); return; }
-        const h5p = !!inline || media.matches('iframe.h5p-player, iframe.h5p-iframe');
-        const vimp = inspectVimp(media, nativeDocument, fallback);
+        const h5p = !!inline || media?.matches('iframe.h5p-player, iframe.h5p-iframe');
+        const vimp = media && inspectVimp(media, nativeDocument, fallback);
+        // Keep native players and ambiguous content on their existing paths.
+        const selection = players?.select(media, h5p || vimp || videos.length || embeds.length > 1);
+        const selected = selection?.ambiguous ? null : selection;
+        if (adapter !== selected || adapterRevision !== selected?.revision) {
+            // Explicit source dimensions begin a new measurement cycle.
+            // Repeated layout measurements of the same source retain the feedback guard.
+            adapter = selected;
+            adapterRevision = selected?.revision;
+            publish = geometryGate(send);
+            clearTimeout(settle);
+            candidate = null;
+        }
+        if (selection?.ambiguous || (!media && !adapter)) { stable(); return; }
+        if (adapter) { media = adapter.element; }
         if (vimp?.unavailable) {
-            target?.classList.remove('local-modalview-media-target');
-            target = null;
+            releaseTarget();
             const outside = Math.max(0, document.body.getBoundingClientRect().height - media.getBoundingClientRect().height);
             Object.assign(media.style, {width: '100%', height: Math.max(100, innerHeight - outside) + 'px'});
             media.setAttribute('scrolling', 'auto');
@@ -196,13 +214,14 @@ export const watchFrame = (choice, send, fallback = '') => {
             nativeExtras.height += extra.height;
             media = content.video || content.surface;
         }
-        const next = vimp?.target || media.closest('.video-js') || media;
+        const next = adapter?.element || vimp?.target || media.closest('.video-js') || media;
         if (target !== next || h5p) {
-            target?.classList.remove('local-modalview-media-target');
+            releaseTarget();
             target = h5p ? null : next;
             target?.classList.add('local-modalview-media-target');
         }
         let ratio = ratioValue(choice === 'auto' ? fallback || '16:9' : choice);
+        if (choice === 'auto' && adapter) { ratio = adapter.ratio; }
         if (choice === 'auto' && vimp) { ratio = vimp.ratio; }
         if (choice === 'auto' && media.videoWidth > 0 && media.videoHeight > 0) {
             ratio = media.videoWidth / media.videoHeight;
@@ -218,6 +237,7 @@ export const watchFrame = (choice, send, fallback = '') => {
         commit(metrics);
     };
     const schedule = () => { if (!queued && !stopped) { queued = true; requestAnimationFrame(measure); } };
+    const players = connectPlayers?.(schedule);
     const frameObserver = new ResizeObserver(schedule);
     const resized = event => {
         // H5P can replace its about:blank body during startup. Native resize messages only trigger a fresh DOM read.
@@ -234,6 +254,8 @@ export const watchFrame = (choice, send, fallback = '') => {
     document.fonts?.ready.then(schedule);
     window.addEventListener('pagehide', () => {
         stopped = true;
+        players?.disconnect();
+        releaseTarget();
         clearTimeout(settle);
         frameObserver.disconnect();
         frames.forEach(frame => frame.removeEventListener('load', schedule));

@@ -1,5 +1,13 @@
 # Changes
 
+## 1.14.0
+
+- Keep sizing responsive when an adapter changes the player’s intrinsic aspect ratio repeatedly.
+- Decline player adapter registrations on SCORM entry pages as well as the SCORM player.
+
+- Moodle plugins can register their own player surfaces, update the aspect ratio and respond to resizing through the public player adapter API v1.
+- Section 6b of the licence covers independent extensions and adapters, including commercial distribution.
+
 ## 1.13.0
 
 - Keep H5P Course Presentation, Interactive Book and loading content stable when a video theme is selected. Videos within these content types no longer resize the whole modal.

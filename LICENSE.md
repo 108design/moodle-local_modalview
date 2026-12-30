@@ -119,6 +119,18 @@ materials. It does not change the licences applicable to Third-Party Components
 or grant any person rights that the Author does not own or have authority to
 grant. All rights not expressly granted remain reserved.
 
+## 6b. Independent extensions and adapters
+
+Developers may create, use, distribute and commercially offer independently
+developed extensions and adapters that interact with the Software through its
+documented public APIs.
+
+Such extensions must not contain or redistribute any part of the Software
+unless expressly permitted under a separate licence.
+
+This permission does not grant any right to distribute modified versions of
+the Software or circumvent its licensing or access controls.
+
 ## 7. Third-Party Components and Moodle
 
 The Software is designed to operate with Moodle and calls Moodle APIs. Moodle

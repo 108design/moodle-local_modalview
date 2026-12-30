@@ -1,6 +1,7 @@
 // This file is part of Moodle - https://moodle.org/
 /** Display-only iframe bridge; all access is checked by Moodle on every request. @module local_modalview/frame
  * @copyright 2026 Andreas Giesen @license See LICENSE.md */
+import {connect} from 'local_modalview/player_adapter';
 import {watchFrame} from 'local_modalview/media';
 import {bindScorm} from 'local_modalview/scorm';
 export const init = config => {
@@ -118,7 +119,7 @@ export const init = config => {
         }
     });
     if (config.media && !scorm && !config.scormlaunch) {
-        watchFrame(config.media, send, config.mediafallback);
+        watchFrame(config.media, send, config.mediafallback, config.scormactivity ? null : connect);
     }
     if (config.height === 'content' && !config.media && !scorm && !config.scormlaunch) {
         let queued = false;
